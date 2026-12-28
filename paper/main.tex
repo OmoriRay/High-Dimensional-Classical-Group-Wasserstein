@@ -1,0 +1,1565 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amsthm,amssymb,microtype}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\hypersetup{pdfauthor={omoriray},pdftitle={Trace information and Wasserstein transport in growing rank}}
+\setlength{\textwidth}{5.85in}
+\setlength{\textheight}{8.85in}
+\calclayout
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\renewcommand{\thetheorem}{\Alph{theorem}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\U}{\mathrm{U}}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\Sp}{\mathrm{USp}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\dd}{\,d}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\WW}{\mathcal W}
+\newcommand{\Lip}{\operatorname{Lip}}
+\title[Trace information and transport]{Trace information and Wasserstein transport in growing rank}
+\author{omoriray}
+\date{December 29, 2026 (v1.0.0)}
+\subjclass[2020]{Primary 60B15; Secondary 41A55, 49Q22, 60B20}
+\keywords{Classical groups, trace moments, Wasserstein distance, equal weights}
+\begin{document}
+\begin{abstract}
+We study the largest displacement of an expected eigenvalue measure
+consistent with finitely many trace tests. For a common absolute error
+we obtain two-sided estimates uniform in rank and transport order.
+A quadratic zero in the continuous Haar density creates a second scale,
+with a logarithm at order $3/2$. A different obstruction occurs on the
+group itself. Even exact knowledge of every character permits normalized
+transport distance tending to $\sqrt 2$. We give finite equal-weight
+rules for power sums and for characters, an exact second-moment
+calculation for powers of Haar unitary matrices, and quantitative
+transfers from arithmetic trace data.
+\end{abstract}
+\maketitle
+\section{Three observations of a matrix}
+
+Let $H$ denote normalized invariant volume on a classical compact
+matrix group $G$ of matrix size $d$. Write $e(x)=\exp(2\pi i x)$ on
+$\T=\R/\Z$, with distance $\|x-y\|_{\T}$ in turns. For eigenvalues
+$e(x_j)$ set
+\[
+ L_U=d^{-1}\sum_{j=1}^d\delta_{x_j},\qquad
+ \mu_\lambda=\int L_U\dd\lambda(U),\qquad \nu=\mu_H .
+\]
+For $1\le p\le\infty$, $W_p$ is the infimum over joint
+laws of the $L^p$ norm of distance, including the essential supremum
+at infinity. We use $1/\infty=0$. Three experiments are relevant.
+One can observe a single eigenvalue drawn with multiplicity, the
+entire unordered spectrum, or the matrix in a fixed basis. They give
+different inverse problems. For example a random scalar unitary with
+uniform phase has the right one-point law and completely coincident
+eigenvalues. Even knowing the conjugacy law leaves the choice of
+basis free.
+
+For integer $M\ge1$ and $\eta\ge0$ put
+\begin{equation}\label{budget}
+ \WW_p=\sup_\lambda W_p(\mu_\lambda,\nu),\qquad
+ \left|\int\tr(U^k)\dd(\lambda-H)(U)\right|\le\eta
+ \quad(1\le k\le M).
+\end{equation}
+Here $\lambda$ ranges over Borel probability laws on $G$ satisfying
+all the displayed inequalities. The traces are unnormalized.
+Let $s=d$ except on $\SO(2r+1)$ where $s=2r$. Define
+\[
+ h=M^{-1},\qquad a=\min(1,\eta/s),\qquad
+ B_p=a\min\{p,1+\log(1/a)\}.
+\]
+Terms containing $a$ are zero at $a=0$. For $\SO(2r+1)$ and
+$\Sp(2r)$ only, when $0<a\le1/r$, put
+\[
+ b=(a/r^2)^{1/3},\qquad R=(ra)^{-1/3},\qquad
+ E_p=b a^{1/p}
+ \begin{cases}
+ \displaystyle\left(1+\int_1^R t^{2-2p}\dd t\right)^{1/p},
+       &1\le p\le2,\\
+ 1,&2<p\le\infty .
+ \end{cases}
+\]
+In all other cases set $E_p=0$.
+
+\begin{theorem}[Expected spectrum]\label{A}
+For every $1\le p\le\infty$ the following bounds hold on
+$\U(n)$ with $n\ge1$, $\SU(n)$ with $n\ge3$,
+$\SO(2r)$ with $r\ge1$,
+$\SO(2r+1)$ and $\Sp(2r)$ with $r\ge1$.
+\[
+ 2^{-60}\max\{h,B_p,E_p\}\le\WW_p
+ \le \min\{1/2,\,2^{150}(h+B_p+E_p)\}.
+\]
+For $\SU(2)=\Sp(2)$ use the symplectic formula.
+\end{theorem}
+
+The integral equals $(R^{3-2p}-1)/(3-2p)$ off the critical order and
+$\log R$ at $p=3/2$. In particular the extra term there is
+$a r^{-2/3}(1+\log R)^{2/3}$. For $p=\infty$ the edge contribution is
+$(\eta/(2r^3))^{1/3}$ for $0<\eta\le2$. The bulk logarithm saturates
+when $p$ reaches $1+\log(1/a)$. Only the largest scale matters up to
+absolute factors. A moment cutoff can therefore mask either effect.
+The numerical constants here are deliberately loose.
+Corollary~\ref{powerbudget} gives a second sharp cutoff for
+growing errors at order infinity.
+
+Theorem~\ref{B} determines the limiting worst case for full matrices
+under arbitrary character budgets. Theorem~\ref{C} treats equal
+weights for power sums. Theorem~\ref{D} gives a finite-rank mean square
+formula and deviation bounds. We use the fifth statement,
+Theorem~\ref{E}, for character quadrature, specifying the degree
+convention explicitly. The two sampling results give sharp powers of
+the cutoff at zero or sufficiently small tolerance. We do not
+determine the optimal tradeoff at every positive tolerance.
+
+\subsection{Context}
+The trace calculations of Diaconis and Shahshahani \cite{DS} and
+Johansson \cite{Jo} concern the fluctuations behind the one-point
+law. Meckes and Meckes \cite{MM} study powers, and Borda \cite{Bo}
+obtains exact quadratic statistics and limit laws. Our random matrix
+calculation serves to calibrate deterministic bounds. Graham
+\cite{Gr} relates circular discrepancy and transport. Borda and
+Cuenin \cite{BC} develop smoothing inequalities on compact spaces.
+Here the reference density itself changes with rank and can vanish.
+In particular, a bound obtained by inserting its global minimum
+into a discrepancy estimate would lose the edge scale. We work
+directly with mass crossing each point. The geometry behind
+transport inequalities such as those of Otto and Villani \cite{OV}
+cannot recover unobserved conjugation variables.
+
+For fixed size, polynomial designs on compact algebraic manifolds
+\cite{EMO} already give the upper exponent in Theorem~\ref{E}.
+Indeed the induced volume is invariant and tensor characters are
+polynomials in real matrix coordinates. We give explicit constants
+and prove necessity using only class functions. In rank one the
+$\SU(2)$ trace result is a case of the Jacobi quadrature estimates
+of Kuijlaars \cite{Ku} (see also \cite{GP}). The substitution $y=\cos(2\pi x)$
+gives weight proportional to $\sqrt{1-y^2}$ and the power traces
+span the polynomials through degree $M$ together with constants.
+
+\subsection{Methodology and AI Assistance Disclosure}
+omoriray is the sole author and bears sole responsibility for the
+mathematics and presentation. OpenAI Codex assisted with the
+formulation, proofs, literature searches, writing, and computational
+checks. Finite exact calculations test identities and examples.
+They cannot certify a universal inequality or priority. The arithmetic
+applications identify separately the Frobenius inputs they require.
+
+\section{Invariant volume and its one-point marginals}
+
+We give the integration details used below. Equip the Lie algebra
+with $\langle X,Y\rangle=-\Re\tr(XY)$. Translation gives a metric
+invariant on both sides, so its normalized volume supplies $H$.
+Invariance and integration of $f(xy)$ in either order give uniqueness.
+For the symplectic group we use unitary matrices commuting with an
+antiunitary $J$ satisfying $J^2=-1$.
+
+\begin{lemma}\label{density}
+After removing the compulsory eigenvalue $1$ in odd orthogonal
+size and normalizing the remaining mass, the Haar density $\rho$
+in turns is as follows, with $c_j(x)=\cos(2\pi jx)$.
+\[
+\begin{array}{c|l}
+G&\rho(x)\\ \hline
+\U(n)&1\\
+\SU(n),\ n\ge2&1+2(-1)^{n-1}c_n(x)/n\\
+\SO(2r)&1+r^{-1}\sum_{j=1}^{r-1}c_{2j}(x)\\
+\SO(2r+1)&1-r^{-1}\sum_{j=1}^{r}c_{2j-1}(x)\\
+\Sp(2r)&1-r^{-1}\sum_{j=1}^{r}c_{2j}(x)
+\end{array}
+\]
+\end{lemma}
+\begin{proof}
+In the unitary case diagonalize in an orthonormal basis, adjusting
+a column phase for a special unitary conjugator. In the real case use
+oriented rotation planes, allowing signed angles to adjust orientation.
+In the symplectic case pair an eigenvector with its orthogonal
+$J$-image and continue on the orthogonal complement. These forms
+also give paths to the identity, using angle lifts of sum zero in
+the special unitary case.
+
+Here are details of the change of variables. Write $T$ for the
+diagonal or rotation torus. In coordinates $(gT,t)\mapsto gtg^{-1}$,
+translation back to the identity gives on the torus the identity
+and transversely $\operatorname{Ad}(t^{-1})-I$, up to isometries.
+Local coordinates for $gT$ come from exponentiating the orthogonal
+complement of the torus algebra, by the inverse function theorem.
+For distinct generic eigenvalues the fibres have constant size,
+given by permutations and the allowed sign choices, since the
+eigenlines determine the basis up to $T$ and these choices.
+Excluded coincidences and endpoint angles in paired coordinates
+lie on finitely many lower dimensional parameter subtori. Their
+images have zero volume by covering bounded coordinate patches
+with cubes of side $\epsilon$ and letting $\epsilon$ decrease to zero.
+
+For clarity, on complexifying the tangent algebra the nonconstant
+weights of conjugation, written additively with $u_j$ the angle
+coordinates, are
+\[
+\begin{array}{c|l}
+ \U,\SU & u_i-u_j\quad(i\ne j)\\
+ \SO(2r)&\pm u_i\pm u_j\quad(i<j)\\
+ \SO(2r+1)&\text{the preceding list and }\pm u_i\\
+ \Sp(2r)&\text{the even orthogonal list and }\pm2u_i .
+\end{array}
+\]
+Indeed the matrix units give the first row. Lowering an index with
+the invariant bilinear form identifies the orthogonal algebra with
+alternating tensors and the symplectic algebra with symmetric
+tensors. Pairwise sums of the defining weights give precisely the
+displayed lists after deleting zeros. Thus each pair of opposite
+weights $v,-v$ contributes $4\sin^2(\pi v)$ to the Jacobian.
+
+For unitary groups this gives $|\Delta(z)|^2/n!$ relative to uniform
+torus measure, with $z_i=e(u_i)$ and
+$\Delta=\det(z_i^{n-j})$. Expanding both determinants proves the
+normalization, also on $\prod z_i=1$ where an exponent vector
+integrates to zero unless constant. Inserting $z_1^k$ for $k>0$
+gives zero on the full torus. On the special torus the common
+exponent must be $k/n$. Differences of the two permutations at the
+other $n-1$ positions must then all equal $k/n$, forcing $k=n$.
+There are $(n-1)!$ terms with cyclic sign $(-1)^{n-1}$.
+This proves the first two rows by Fourier uniqueness (convolution
+with the Fejer kernels below approximates continuous functions
+uniformly).
+
+For paired angles the difference of two cosines factors into the
+two sine factors for $u_i\pm u_j$. Thus with $\theta=2\pi u$ the
+joint density for the folded angles is proportional to a squared
+Vandermonde in $\cos\theta$, times a product of weights $1$,
+$\sin^2(\theta/2)$ or $\sin^2\theta$, respectively. In even
+orthogonal size the orientation choices have equal Jacobian.
+With measure $d\theta/\pi$ on $[0,\pi]$ the corresponding
+orthonormal lists, indexed by $0\le j<r$, are
+\[
+ 1,\ \sqrt2\cos(j\theta)\ (j\ge1);\qquad
+ \sqrt2\sin((j+1/2)\theta);\qquad \sqrt2\sin((j+1)\theta).
+\]
+Orthogonality follows by integration. Dividing each list by the
+square root of its weight gives polynomials of successive degrees
+by the two-term angle addition recurrence. Consequently the
+squared determinant of the list divided by $r!$ is the normalized
+density. Expanding it and integrating out all but one variable gives
+the sum of squares divided by $r$. Reflecting gives the table.
+\end{proof}
+
+Call the last two rows the edge cases. Let $z$ denote distance to
+$0$ in the odd case and to $\{0,1/2\}$ in the symplectic case.
+Set $w(x)=\min(1,r^2z(x)^2)$ there and $w=1$ otherwise.
+Write $w_u$ for the same function with $z$ replaced by $z+u$.
+
+\begin{lemma}\label{growth}
+In the ranges of Theorem~\ref{A},
+\[
+ 2^{-12}w\le\rho\le 2^7 w,\qquad \rho\le2 .
+\]
+An interval of length $0<v\le1$ starting at $x$ in either direction
+has mass at least $2^{-22}v w_v(x)$.
+\end{lemma}
+\begin{proof}
+For even orthogonal size the case $r=1$ is uniform. Otherwise write the density as
+$(1+2\sum_{j=1}^{r-1}\cos^2(2\pi jx))/r$. For
+$\operatorname{dist}(x,\{0,1/2\})\le1/(2r)$ the terms
+$j\le r/4$ suffice. Farther away the geometric sum of exponentials
+has modulus at most $1/|\sin(2\pi x)|\le r/2$.
+For either edge row the upper bound follows from
+$1-\cos t\le t^2/2$. At distance $z\le1/(2r)$ from a zero use
+$1-\cos(2\pi y)\ge8y^2$ for $|y|\le1/2$ on the first
+$\lfloor r/2\rfloor$ frequencies. For $r\ge2$ their squared sum
+is at least $(r/3)^3/3$. For $r=1$ use the single cosine directly.
+Beyond this range the geometric sum bound applies unless in odd
+size $x$ lies within $1/(2r)$ of $1/2$. There the odd cosines
+reverse sign and $1+\cos(2\pi j(x-1/2))\ge1$ for odd
+$j\le r/2$, again sufficient for $r\ge2$.
+Finally, if $z(x)\ge3v/2$ the distance stays at least $z(x)/3$.
+Otherwise discard points within $v/8$ of either zero, leaving at
+least half the interval with distance at least $(z(x)+v)/20$.
+These bounds imply the stated mass estimate.
+\end{proof}
+
+\section{Crossing mass and finite Fourier data}
+
+Let $\sigma$ be the variable spectral probability after the same
+removal as in Lemma~\ref{density}. The normalized moment errors
+$\delta_k=|\widehat{\sigma-\rho\,dx}(k)|$ use the Fourier convention
+$\widehat f(k)=\int e(-kx)f(x)\dd x$. They are bounded by $\eta/s$
+under \eqref{budget}. Let $F$ be the periodic mean-zero primitive of
+$\sigma-\rho\,dx$, taken right continuous. It is the convolution
+of that difference with the mean-zero sawtooth
+$S(x)=1/2-\{x\}$.
+
+\begin{lemma}[Crossing formula]\label{cross}
+Take a continuous strictly increasing lift $A$ with derivative
+$\rho$ and $A(0)=0$. Set $D=A+F$, $Q=A^{-1}$. For $p<\infty$,
+\begin{equation}\label{area}
+ W_p(\sigma,\rho\,dx)^p\le
+ p\int_0^1\int_{\min(A(x),D(x))}^{\max(A(x),D(x))}
+             |Q(t)-x|^{p-1}\dd t\dd x .
+\end{equation}
+If both measures are reflected from $[0,1/2]$, the ordinary
+interval formula for their folds, with ordinary cumulative functions,
+is an equality. A common atom at the left endpoint just multiplies
+the folded cost to power $p$ by the remaining mass.
+\end{lemma}
+\begin{proof}
+Couple $Q(t)$ and $\inf\{x:D(x)\ge t\}$ using a uniform $t$ in
+one period, reducing modulo one. Each inverse advances one per
+period and inverse images of intervals have the prescribed lengths.
+Integrate $p|Q(t)-x|^{p-1}$ along the segment between the two
+lifts. The segment crosses $x$ precisely for $t$ between $A(x)$
+and $D(x)$ up to null boundaries. Translating unit strips by
+$(1,1)$ changes the integration period from $t$ to $x$ and gives
+\eqref{area}. On the interval the increasing coupling minimizes cost.
+Indeed for $x\le y$ the difference $|x-t|^p-|y-t|^p$ increases
+with $t$, so uncrossing two assignments never increases the sum.
+For finite marginals move as much mass as possible to the first
+pair by such swaps, then delete the exhausted row or column and
+repeat. Rounding to a mesh and taking its width to zero gives the
+claim for arbitrary marginals by uniform continuity, since rounded
+quantiles remain ordered. Folding is $1$-Lipschitz and a shared
+random sign lifts the folded coupling isometrically. The initial
+atom occupies the same quantile interval on both sides.
+All norm bounds uniform as $p$ increases pass to infinity for a
+fixed coupling, or for the ordered optimal interval coupling.
+\end{proof}
+
+In \eqref{area} write $v=|Q(t)-x|$. Since $|F|\le1$ we have
+$v\le1$, and Lemma~\ref{growth} gives
+\begin{equation}\label{inv}
+ v w_v(x)\le 2^{22}|F(x)|.
+\end{equation}
+For general probabilities the trivial bound $|F|\le1$ follows
+also from the range of $S$. In particular, when $w=1$ the
+right side of \eqref{area} is at most
+$p\,2^{22(p-1)}\int|F|^p$.
+
+\subsection{A localized polynomial estimate}
+For integers $l\ge1$ put $u=1/l$ and
+\[
+ K_l(x)=\left|\frac{1}{l}\sum_{j=0}^{l-1}e(jx)\right|^2,\quad
+ J=K_l^4/\int K_l^4,\quad P=K_l^3+K_l(\,\cdot-u/2)^3 .
+\]
+Thus $K_1=1$. The integral of $lK_l$ is one. The geometric series gives
+$K_l\le\min(1,(u/(2\|x\|_\T))^2)$, proving also the approximate
+identity assertion used earlier. With $y=\|x\|_\T/u$ we have
+\begin{align*}
+ \int K_l^4&\ge2^{-8}u,&
+ 2^{-15}(1+y)^{-6}&\le P(x)\le2^{10}(1+y)^{-6}.
+\end{align*}
+Indeed on $|x|\le u/2$ the sine quotient in absolute value
+is at least $2/\pi$. One of the two shifted numerators has
+modulus at least $1/\sqrt2$, with denominator at most $\pi(y+1)$.
+The upper bound uses the geometric series and the half-step shift.
+By symmetry convolution of $S$ with $J$ reproduces its affine part.
+The error is bounded by $\int_{\|t\|_\T\ge\|x\|_\T}J(t)\dd t$,
+at most $2^{18}(1+y)^{-7}$ by integration. Consequently
+\[
+ |S-S*J|\le 2^{33}P .
+\]
+Put $\tau=\sigma-\rho\,dx$. Positivity applied separately to
+the two measures yields, for $4l\le M$,
+\begin{equation}\label{smooth}
+ |F(x)|\le 2^{56}u w_u(x)+|T_l(x)|+
+     2^{33}|P*\tau(x)|,\qquad T_l=J*S*\tau .
+\end{equation}
+Indeed $w(x-t)\le(1+\|t\|_\T/u)^2 w_u(x)$ and integration
+bounds $2^{34}P*\rho$ by the first term. The last term is at most
+$2^{47}u\sum_{k\le4l}\delta_k$, since $\int P\le2^{10}u$,
+and the $k$th coefficient of $T_l$ is bounded by
+$\delta_{|k|}/(2\pi |k|)$ for $k\ne0$. This proof uses neither
+smoothness nor a density for $\sigma$.
+
+\begin{corollary}[Unequal errors]\label{unequal}
+Replace $\eta$ in \eqref{budget} by $\eta_k\ge0$ at frequency $k$.
+For any integer $2\le l\le M/4$ let
+\[
+ L=2^{57}\left(l^{-1}+\sum_{k=1}^{4l}\frac{\eta_k}{s k}\right).
+\]
+Then all orders are bounded by $\min(1/2,2^{24}L)$ in the
+nonedge cases and by
+$\min(1/2,2^{24}(L+(L/r^2)^{1/3}))$ in the edge cases.
+For $\eta_k=\eta k^\beta$ with $\beta>0$ the sum is at most
+$(\eta/s)(1+1/\beta)(4l)^\beta$.
+\end{corollary}
+\begin{proof}
+Use \eqref{smooth} and \eqref{inv} with $w_v\ge\min(1,r^2v^2)$
+at an edge. The supremum of the crossing lengths bounds the
+coupled displacements by the segment construction. The final
+estimate follows by integral comparison for $\beta\le1$ and
+the maximum summand for $\beta\ge1$.
+\end{proof}
+
+\section{Uniform errors and the two displacement scales}
+
+\begin{lemma}\label{dyadic}
+Suppose $0\le a<1$ and $4l\le M$. Then
+\[
+ \norm{T_l}_p\le 32a\min(p,1+\log(4l)).
+\]
+In either edge case, on $I_t=\{t\le z<2t\}$, $0<t\le1/2$,
+\[
+ \norm{T_l}_{L^2(I_t)}\le64 a\sqrt t,\qquad
+ |T_l(x)|\le 32a(1+\log^+(4lz(x))).
+\]
+Here $\log^+ y=\max(0,\log y)$, with value zero at zero.
+\end{lemma}
+\begin{proof}
+Each block $2^j\le |k|<2^{j+1}$ has supremum at most $a$
+and squared integral at most $a^2 2^{-j}$ by orthogonality.
+For $p\ge2$ its norm is at most $a2^{-j/p}$, by bounding
+$p-2$ factors by the supremum. Summing and using
+$1-2^{-1/p}\ge1/(2p)$ proves the global estimate, using the
+$L^2$ bound for smaller orders and the harmonic sum for infinity.
+At the edges $\tau$ is even and $J$ is even, so the primitive
+polynomial is a sine series vanishing at each zero of $\rho$.
+Terms through $1/t$ on $I_t$ sum in absolute value to at most
+$4a$ by the sine bound. The remaining squared integral over
+the whole circle is at most $2a^2 t$. Summing absolutely instead
+at a single point with cutoff $1/z$ proves the last estimate.
+\end{proof}
+
+\begin{proof}[Proof of the upper bound in Theorem~\ref{A}]
+The removed atom can be coupled to itself. We can assume
+$h,a<1/32$ by the diameter bound. For any $h\le H<1/8$
+use $l=\lfloor1/(4H)\rfloor$, so $4H\le u\le6H$
+since $l\ge2$. In particular $u\sum_{k\le4l}\delta_k\le4a$.
+With $H=\max(h,a)$, \eqref{smooth} and Lemma~\ref{dyadic}
+give
+\[
+ \norm F_p\le2^{61}(h+B_p).
+\]
+This proves the nonedge claim. If $a>1/r$, use
+$v\le1/r+2^{22}|F|$ in \eqref{area} and Holder's inequality
+to get the same conclusion with factor $2^{86}$.
+For $a=0$, \eqref{smooth} and the monotonicity of $w_v$
+give $v\le2^{82}h$ directly. We now take $0<a\le1/r$.
+On $z\ge1/r$ use $w_v=1$ and the global bound as before.
+
+Put $c=\max(h,b)$, so $c\ge a$. We may take $c<1/8$ since
+$b\ge1/8$ implies $a\ge2^{-9}$ and the assertion is trivial.
+For $z<c$ choose $H=c$. The last bound in Lemma~\ref{dyadic}
+and \eqref{smooth} give $|F|\le2^{65}c\min(1,r^2c^2)$,
+using $z+u\le7c$ and $a\le c\min(1,r^2c^2)$.
+For $v\ge c$ use $w_v\ge\min(1,r^2c^2)$ in \eqref{inv}
+to get $v\le2^{87}c$.
+The contribution of this part of $z<1/r$ to \eqref{area} is at most
+\[
+ 2^{92p}c^p c\min(1,r^2c^2).
+\]
+This costs at most $2^{92}h$ in norm if $c=h$ and
+$2^{92}b a^{1/p}$ otherwise.
+
+It remains to consider $c\le z<1/r$ in shells $I_t$,
+$t=2^j c$, intersected with this range. For $p\le2$ take $H=h$.
+By \eqref{smooth} and the local square estimate,
+\[
+ \left(\int_{I_t}|F|^p\dd x\right)^{1/p}
+ \le 2^{69}t^{1/p}(h r^2t^2+a).
+\]
+Since $w_v\ge r^2t^2$ on the restricted shell, its contribution
+is bounded by
+\[
+ 2^{96p}\left(h^p r^2t^3+a^p(r^2t^2)^{1-p}t\right).
+\]
+Here we used $p2^{22(p-1)}(r^2t^2)^{1-p}\int_{I_t}|F|^p$
+as a bound on the shell cost. The first terms sum with
+$\sum r^2t^3\le2$.
+For the second terms divide by $b^p a$ to get
+$(t/b)^{3-2p}$. For $1\le p\le2$ their sum is at most
+$4(1+\int_1^R y^{2-2p}\dd y)$ by integrating on successive
+intervals $[t/b,2t/b]$ and bounding the last term by the
+preceding interval or by $2$ if $t/b<2$. Indeed the integral
+on $[y,2y]$ is at least $y^{3-2p}/2$, and at $p=3/2$
+each complete shell contributes $\log 2$ to the integral.
+
+For $p>2$ take $H=\max(h,a/(r^2t^2))\le c$ on each shell.
+Now $H\le t$ and $t/H\le(t/b)^3$. The pointwise bound gives
+\[
+ |F|\le 2^{70}\big(h r^2t^2+a(1+\log(t/b))\big).
+\]
+The same cost calculation adds a factor $(1+\log(t/b))^p$
+to the second term. For $y\ge1$, $1+\log y\le4y^{1/4}$,
+so after division by $b^pa$ the sum is at most
+$4^p\sum_{j\ge0}2^{-j/2}\le4^{p+1}$.
+Combining all regions gives the claimed constant. The same lifted
+coupling works for every order, so the limit gives $p=\infty$.
+\end{proof}
+
+\subsection{Realizable witnesses}
+
+Throughout this construction treat $\SU(2)$ as $\Sp(2)$.
+In paired groups any even probability can serve as the variable
+spectrum by repeating one random pair. In $\U(n)$ scalar matrices
+suffice. For $\SU(n)$ in even size use opposite pairs.
+For odd $n\ge7$ reserve three entries $e(x),e(x),e(-2x)$ with $x$
+uniform, then use opposite pairs for the rest. Thus any even
+density at least $3/n$ can be realized in these sizes by subtracting
+$3/n$ and dividing by $1-3/n$. In this range
+the reference exceeds this threshold by at least $2/7$.
+For $n=3,5$ we instead use a high-frequency perturbation.
+If an even trigonometric polynomial $g$ has frequencies only at
+$|j|>2(n-1)$ and $\norm g_\infty\le1/n$, reweight Haar by
+$1+\sum_i g(x_i)$. The resulting expected density is
+$\rho(1+g)$. Indeed in two specified angle coordinates the
+joint density has each frequency at most $2(n-1)$ in modulus
+by expanding the squared determinant and eliminating a third
+angle with the determinant constraint. Thus the cross terms
+integrate to zero and the reweighting has integral one.
+In every paired case and for the even witnesses just constructed
+we can apply the folded equality of Lemma~\ref{cross}. In particular,
+if $D_0$ is the difference of folded cumulative functions,
+the folded reference density is at most $4$, whence
+\begin{equation}\label{lowerfold}
+ W_p(\mu_\lambda,\nu)\ge (s/d)^{1/p}
+       \norm{D_0}_{L^p(0,1/2)}/4.
+\end{equation}
+Indeed $|Q(t)-x|\ge |t-A(x)|/4$ in the interval formula.
+
+\begin{proof}[Proof of the lower bound in Theorem~\ref{A}]
+First consider the cutoff. In paired groups match the first $M$
+cosines of the variable reference by a law on at most $M+1$
+folded points. To see existence, take finite Riemann approximations
+and whenever more than $M+1$ points occur, move the weights along
+an affine dependence until one vanishes. Pass to a subsequence
+in the compact product of the simplex and the intervals.
+Within distance $1/(16(M+1))$ of these nodes the variable
+reference has mass at most $1/2$. This gives a $W_1$ bound
+of at least $(s/d)/(32(M+1))$. For both unitary groups outside
+the two exceptional odd special unitary sizes add
+$c_{M+1}/8$ to the reference. This is realizable as above and
+testing with $c_{M+1}/(2\pi(M+1))$, a function of Lipschitz
+constant one, gives at least $1/(32\pi(M+1))$ by integration
+against any coupling.
+In those two sizes take $g=c_{M+16}/8$ in the reweighting.
+All shifted frequencies still exceed $M$, and testing the central
+frequency gives at least $1/(32\pi(M+16))$.
+
+For the bulk term first exclude $\SU(3),\SU(5)$.
+Let $a>0$, $L=\min(p,1+\log(1/a))$ and
+$K=\lceil8\exp L\rceil$. Add to $\rho$ the density increment
+\[
+ f(x)=2^{-24}a\sin^2(2\pi x)
+   \sum_{\substack{3\le k\le K\\ k\ {\rm odd}}}
+                 \sin(k\pi/2)c_k(x).
+\]
+There is no constant coefficient. Each Fourier coefficient has
+modulus at most $a$ since the multiplier has absolute coefficient
+sum one. Since $aK\le24$ and $\sin^2(2\pi x)\le 40w(x)$,
+Lemma~\ref{growth} gives positivity, with ample slack also for
+the triple in odd special unitary size. The tests hold even
+beyond the cutoff. On $|x-1/4|\le1/(16(K+2))$, the integral
+from $0$ to $x$ of each signed summand including the multiplier
+is at least $1/(8\pi k)$. Indeed the cosine coefficients before
+the sign are $1/2,-1/4,-1/4$ at $k,k-2,k+2$ and the integrated
+sines have the corresponding alternating signs and modulus at
+least $1/2$. The odd harmonic sum from $3$ is at least $L/4$
+by comparison with the integral from $3$ to $K$ with step two.
+The interval length to power $1/p$ is at least $1/256$ since
+$L\le p$. Formula \eqref{lowerfold} now gives at least
+$2^{-42}B_p$.
+
+For $\SU(3)$ and $\SU(5)$ replace this increment by $\rho g$,
+where
+\[
+ g=2^{-24}a\sum_{\substack{11\le k\le K'\\ k\ {\rm odd}}}
+      \sin(k\pi/2)c_k,\qquad K'=\lceil64\exp L\rceil .
+\]
+Here $aK'\le175$, so the reweighting is valid and the Fourier
+errors are at most $a$ by the absolute coefficient sum of $\rho$.
+For $|x-1/4|\le1/(64(K'+5))$ the signed integral of
+$\rho c_k$ from $0$ to $x$ is at least $1/(8\pi k)$.
+In units of $1/(2\pi k)$ the main sine is at least $3/4$
+and the two shifted sines, at even frequencies, have modulus
+at most $1/8$ with multipliers $k/(n(k\pm n))\le1$.
+The odd harmonic sum is at least $L/4$ and the interval length
+to power $1/p$ is at least $2^{-13}$. Inserting these bounds in
+\eqref{lowerfold} gives at least $2^{-48}B_p$.
+
+Finally at an edge with $0<a\le1/r$ take the variable probability
+$(1-a/2)\rho\,dx+(a/2)\delta_0$. Each Fourier error is at most
+$(a/2)|1-\widehat\rho(k)|\le a$.
+On $0<x\le1/(16r)$ the folded increment is at least $a/4$.
+In the upper half of the interval between cumulative functions
+the reference inverse lies at least
+\[
+ 2^{-16}\min\{b,a/(r^2x^2)\}
+\]
+to the right of $x$. Indeed an interval of this length $v$
+has folded mass at most $256r^2(x+v)^2v<a/8$.
+Integrate the crossing formula first over $0<x<b/16$ and
+then over $b/16<x<1/(16r)$, substituting $x=bt/16$.
+The first region gives at least $2^{-26p}ab^p$ in cost including
+the factor $s/d$. The second gives at least
+$2^{-26p}ab^p\int_1^R t^{2-2p}\dd t$, since the minimum is
+at least $b/t^2$. This proves the result, including infinity
+by passage to the limit.
+\end{proof}
+
+\subsection{Power-law budgets at order infinity}
+
+\begin{corollary}\label{powerbudget}
+Replace the right side of \eqref{budget} by $\eta k^\beta$,
+$\beta>0$, and denote the resulting supremum at order infinity by
+$\WW_\infty^{(\beta)}$. With $a,h$ as before put
+\[
+ u_* = a^{1/(1+\beta)},\qquad
+ v_* =
+ \begin{cases}
+ (a/r^2)^{1/(3+\beta)}&\text{in the edge cases},\\
+ 0&\text{otherwise},
+ \end{cases}
+ \qquad H_*=\max(h,u_*,v_*).
+\]
+Then
+\[
+ 2^{-64}H_*\le \WW_\infty^{(\beta)}
+ \le \min\{1/2,2^{90}(1+1/\beta)H_*\}.
+\]
+In the edge cases the noise scales cross at $a=r^{-(1+\beta)}$.
+\end{corollary}
+\begin{proof}
+If $H_*<1/8$ take $l=\lfloor1/(4H_*)\rfloor$.
+The two error terms of \eqref{smooth} together are bounded by
+$2^{52}(1+1/\beta)a H_*^{-\beta}$ by the coefficient bounds
+and the sum in Corollary~\ref{unequal}. We have
+$a H_*^{-\beta}\le H_*$ and in the edge cases also
+$a H_*^{-\beta}\le r^2 H_*^3$. Thus
+\[
+ |F(x)|\le 2^{61}(1+1/\beta)H_* w_{8H_*}(x).
+\]
+For crossing lengths exceeding $8H_*$ use \eqref{inv} and
+cancel $w_{8H_*}$ to get the upper bound. Larger $H_*$ are
+covered by the diameter.
+
+The cutoff witness of Theorem~\ref{A} still applies. Take $a>0$
+and first choose $l=\lceil4/u_*\rceil$. Add to $\rho$ the even
+increment
+\[
+ g(x)=2^{-20}\sin^2(2\pi x)K_l(2x-1/2)c_{8l}(x).
+\]
+For $\SU(3)$ and $\SU(5)$ use $\rho g$ instead, via the
+reweighting above. Positivity and realizability follow as for
+the uniform budget. The frequencies have modulus at least
+$6l-5>2(5-1)$, and each coefficient is at most $2^{-19}/l$
+in modulus by integration. This is allowed since
+$a l^\beta\ge1/l$. On the interval of radius $1/(64l)$
+about $1/4$ the cosine and squared sine are at least $1/2$,
+the kernel is at least $1/4$, and the exceptional densities
+are at least $1/3$. Hence the excess variable mass is at least
+$2^{-31}/l$. Any coupling of radius $v$ must supply this excess
+from the $v$-neighbourhood outside the interval. For $v<1/8$
+the compulsory atom is absent there and the reference can supply
+at most $4v$ in variable mass units. This gives the bulk bound.
+
+It remains to treat $v_*\ge u_*$ in an edge case. Then
+$v_*\le1/r$. Set $l=\lceil4/v_*\rceil$ and use the increment
+\[
+ 2^{-10}\rho(x)K_l(x)^2 c_{8l}(x).
+\]
+Its frequencies have modulus at least $8l-2(l-1)-2r\ge l$.
+Its absolute integral is at most $r^2/l^3$, since
+$\rho(x)\le128r^2\|x\|_\T^2$ and
+\[
+ \int_\T\|x\|_\T^2 K_l(x)^2\dd x
+ \le 2\int_0^\infty x^2\min(1,(lx)^{-4})\dd x
+ =8/(3l^3).
+\]
+Thus it meets the budget $a l^\beta\ge r^2/l^3$.
+On the arc $\|x\|_\T\le1/(64l)$ the lower density estimate,
+$K_l\ge1/4$ and $c_{8l}\ge1/2$ give excess at least
+$2^{-47}r^2/l^3$ by integration. The common atom cancels in
+the neighbourhood comparison. For $v\le1/(2l)$ the
+additional reference mass is at most $256r^2 v/l^2$.
+Consequently $v\ge2^{-55}/l$. In both constructions the ceiling
+costs at most a factor five relative to the reciprocal scale.
+\end{proof}
+
+\section{What characters leave undetermined}
+
+Use the normalized chord distance
+$d_F(X,Y)=\norm{X-Y}_{\rm HS}/\sqrt d$, with
+$\norm A_{\rm HS}^2=\tr(A^*A)$. We now compare laws on the
+whole group. A character is the trace of a finite-dimensional
+continuous unitary representation. All budgets concern nontrivial
+irreducibles.
+
+\begin{theorem}[Full group]\label{B}
+For $\U(n)$ or $\SU(n)$ with $n\ge2$, $\SO(d)$ ($d\ge3$) and
+$\Sp(2r)$ ($r\ge1$), every $\alpha\in\R$, $\eta\ge0$ and $1\le p\le2$,
+\[
+ \sqrt2(1-d^{-1/2})\le
+ \sup_{|\lambda(\chi)|\le\eta\chi(1)^\alpha}
+ W_p^{d_F}(\lambda,H)\le\sqrt2 .
+\]
+The lower bound is witnessed by a law agreeing with Haar on all
+bounded Borel class functions. There is no vanishing regime
+in $(d,\eta)$ for these data.
+\end{theorem}
+\begin{proof}
+The defining representation is irreducible over $\mathbb C$.
+Indeed matrices commuting with diagonal phases in unitary size
+or paired phases in symplectic size are diagonal. Axis permutations
+with phases adjusted suffice in unitary size. In symplectic size
+permute the pairs and use $(v,Jv)\mapsto(Jv,-v)$ within each pair.
+In both cases the commutant is scalar.
+For real rotations use determinant-one diagonal signs, which
+separate the axes for $d\ge3$, and signed permutations.
+An invariant proper subspace would give a nonscalar commuting
+projection. Thus $\E_H Y=0$ by invariance, and for a unit vector
+$v$, averaging $Yvv^*Y^*$ gives $I/d$ by the same commutant
+argument and trace. Independent coupling gives mean squared
+distance $2$, proving the upper bound.
+
+Fix a torus, diagonal in a fixed complex orthonormal basis.
+Map a Haar matrix into its conjugacy class representative in that
+torus. One measurable construction takes the lexicographically
+least tuple of real and imaginary coordinates among the finitely
+many torus representatives. Equivalently sort angles in the
+normal forms above, retaining the orientation sign when required.
+On the regular set these representatives are locally continuous
+branches before sorting, by the coordinate calculation in
+Lemma~\ref{density}. Null exceptions can be assigned arbitrarily.
+The resulting law integrates all class functions correctly.
+Averaging any nontrivial irreducible representation projects onto
+its invariant vectors and hence gives zero.
+
+For any coupling with this law, $X$ is diagonal. Since
+$d_F^2=2-2\Re\tr(X^*Y)/d$ and $0\le Z\le1$ below, pointwise
+\[
+ d_F(X,Y)\ge\sqrt{2-2Z}\ge\sqrt2(1-Z),\qquad
+ Z=d^{-1}\sum_i |Y_{ii}|.
+\]
+The covariance calculation gives $\E|Y_{ii}|^2=1/d$ in this
+same basis. Cauchy--Schwarz yields $\E Z\le d^{-1/2}$. This
+proves the lower bound already at order one.
+\end{proof}
+
+In a torus weight basis even the smooth density $1+t\Re U_{12}$, $|t|\le1$, passes
+every character test. Indeed conjugation by torus elements
+annihilates the off-diagonal entry in a weight basis. In a basis
+with two distinct torus weights choose a phase of this entry so
+its real part $f$ has $\int f^2\dd H\ge1/(2d)$, possible by
+averaging the phase. The density $1+tf$ then gives
+$W_1^{d_F}\ge |t|/(2d^{3/2})$ by testing $f/\sqrt d$.
+This makes the failure visible at degree one.
+
+\subsection{Metric normalization and curvature}
+
+For comparison the following are the unscaled invariant-metric
+constants. Here $D$ is real dimension, $\kappa$ is the Ricci
+eigenvalue on the semisimple algebra and $C$ is the defining
+Casimir for an orthonormal basis $X_j$,
+$-\sum_jX_j^2=C I$.
+\[
+\begin{array}{c|ccc}
+ G&D&\kappa&C\\ \hline
+ \U(n)&n^2&n/2& n\\
+ \SU(n)&n^2-1&n/2&(n^2-1)/n\\
+ \SO(d)&d(d-1)/2&(d-2)/4&(d-1)/2\\
+ \Sp(2r)&r(2r+1)&(r+1)/2&(2r+1)/2
+\end{array}
+\]
+The scalar direction of $\U(n)$ has zero curvature.
+To verify the table, count the toral directions and the nonzero
+weights above. The sum of squares defining the Casimir commutes
+with conjugation by orthonormal invariance and its negative trace
+before the sign change is $D$. Thus $C=D/d$ by irreducibility.
+For left-invariant vector fields the
+connection $\nabla_XY=[X,Y]/2$ preserves the metric by trace
+cyclicity and has zero torsion. Uniqueness follows since the
+difference tensor lowered in its last slot would be symmetric
+in the first two and skew in the last two. Substitution and
+Jacobi give curvature $R(X,Y)Z=-[[X,Y],Z]/4$, hence
+$\operatorname{Ric}(X,X)=-\tr((\operatorname{ad}X)^2)/4$.
+Diagonalize $X$ with eigenvalues $it_j$ and in paired size use
+one $t_j$ per pair. The sum of squared weight values is
+$2n\sum t_j^2-2(\sum t_j)^2$ in unitary size,
+$2(d-2)\sum t_j^2$ in orthogonal size and
+$4(r+1)\sum t_j^2$ in symplectic size. The squared metric norm
+in paired size is $2\sum t_j^2$, giving the entries.
+
+The geodesic distance divided by $\sqrt d$ dominates $d_F$
+by path length and is at most $3\pi$. Use opposite logarithms
+in each rotation or symplectic pair, including at $-1$.
+In unitary size choose principal logs, shifting individual angles by one turn as needed to
+make the sum zero in special unitary size, and exponentiate
+the straight line. Thus the obstruction survives geodesic
+diameter normalization as well. A conjugation-invariant smoothing
+operator preserves the space of class functions, so applying
+such an operator to the tests cannot distinguish the example
+in Theorem~\ref{B} from Haar. Positive Ricci curvature does not
+change this identification problem.
+
+\section{Equal weights for power sums}\label{sampling}
+
+Let $N_{\rm tr}$ be the least number of group elements, with
+repetitions allowed, whose uniform law satisfies \eqref{budget}.
+For all characters without truncation on $\U(n)$ no finite rule
+works for $\eta<1$. Indeed write the determinants as $e(x_j)$.
+Among $Q^N+1$ multiples of the vector $(x_1,\ldots,x_N)$
+two occupy the same cube of side $1/Q$ modulo one.
+Their difference gives $1\le k\le Q^N$ and the average of the
+nontrivial character $\det^k$ has real part at least
+$1-2\pi^2/Q^2$. The quantitative version will apply to truncated
+characters as well.
+
+\begin{theorem}[Trace rules]\label{C}
+For $n\ge1$ on $\U(n)$ and $n\ge2$ on $\SU(n)$,
+\[
+ N_{\rm tr}\ge
+ \max\left(1,\frac{M+1}{n+(4+2M\eta^2)/n}\right).
+\]
+On $\U(n)$ the $4$ may be dropped and
+$N_{\rm tr}(n,M,0)=\lceil(M+1)/n\rceil$.
+On either group $M<n$ needs just one node. For $\SU(n)$,
+$n\ge3$, $M\ge n$, one has
+\[
+ N_{\rm tr}(n,M,0)\le\lceil 2^{15}M/n\rceil .
+\]
+On $\SU(2)$ one has $N_{\rm tr}(2,M,0)\asymp M^3$.
+Thus except on $\SU(2)$ the order $\max(1,M/n)$ holds uniformly
+when $M\eta^2\le n^2$. For every $\eta>0$ an additional upper
+bound on either group is $\lceil 4n^2\log(8M)/\eta^2\rceil$.
+\end{theorem}
+
+\begin{proof}[Lower bound and elementary constructions]
+For the $nN$ pooled eigenvalues with equal mass,
+positivity of $(M+1)K_{M+1}$ gives
+\[
+ \frac{M+1}{nN}\le
+ 1+2\sum_{k=1}^M(1-k/(M+1))|\widehat\mu(k)|^2 .
+\]
+This is the diagonal contribution in the double integral of
+the kernel. The only possible nonzero Haar term is at $n$, of
+unnormalized magnitude one. Thus $n^2|\widehat\mu(k)|^2
+\le 2\eta^2+2\one_{k=n}$, and the weights in the sum total $M/2$.
+On $\U(n)$ the bound is simply $\eta^2$. In that group distribute the $nN$
+roots of unity arbitrarily among $N$ diagonal matrices. Their
+first $M$ pooled powers vanish if $nN>M$. For $M<n$ rotate
+the single regular polygon to have determinant one if needed.
+
+For the probabilistic bound use independent Haar nodes. For any
+real coordinate $X$ of a trace in $[-n,n]$, the logarithm of
+$\E\exp(t(X-\E X))$ has second derivative equal to the variance
+under exponential weighting, at most $n^2$. Its value and slope
+vanish at zero. Exponentiation, independence and Markov's
+inequality with $t=\eta/(\sqrt2 n^2)$ give a two-sided failure
+bound $2\exp(-N\eta^2/(4n^2))$ at threshold $\eta/\sqrt2$.
+Summing over $2M$ coordinates proves existence.
+\end{proof}
+
+\subsection{A finite-dimensional correction}
+
+We record the fixed point argument for both sampling proofs.
+Every continuous self-map of a compact convex body in a real
+finite-dimensional space has a fixed point. To recall the proof,
+enclose it in a simplex and compose with nearest projection onto
+the body. Projection exists by compactness, is unique by strict
+convexity of squared distance and continuous by subsequences.
+On successive barycentric subdivisions of the simplex label
+each vertex by a barycentric coordinate strictly larger there
+than in its image, stopping if already fixed. No absent coordinate
+can label a face. The number of fully labelled small simplices
+is odd by induction on dimension, starting with a point.
+Indeed count incidences with facets labelled by all except the
+last label. Interior facets count twice, the opposite boundary
+face contributes an odd number by induction, and a small simplex
+contributes once if fully labelled, twice or zero otherwise.
+The mesh tends to zero since barycentres of nested faces are at
+distance at most $m/(m+1)$ times the diameter in dimension $m$
+by averaging. A converging subsequence of fully labelled simplices
+gives a point where every coordinate is at least its image,
+hence equal. This proves the assertion also in an affine span.
+
+Write $F_L=L K_L$ and $V_L=2F_{2L}-F_L$. The Fourier coefficients
+of $F_L$ are $(1-|k|/L)_+$, hence $V_L$ reproduces all
+frequencies $|k|\le L$, has integral one and $\int |V_L|\le3$.
+Moreover
+\[
+ \int |V_L'|\le20\pi L.
+\]
+For $F_L$ differentiate the squared geometric sum and use
+Cauchy--Schwarz with $\sum_{j<L}j^2\le L^3$ to obtain $4\pi L$.
+
+\begin{lemma}\label{quant}
+A continuous probability density $f\ge m>0$ in turns admits
+$J$ equal nodes integrating the first $M$ frequencies exactly
+whenever $J\ge 40\pi M/m$.
+\end{lemma}
+\begin{proof}
+Let $g$ vary over real mean-zero polynomials of frequencies
+$|k|<2M$ and supremum norm at most $m/2$. Take one midpoint
+quantile of $f+g$ in each of $J$ equal probability intervals
+and call the empirical measure $\xi_g$. The nodes depend
+continuously on $g$ since the densities are bounded below.
+Integrating the oscillation of $V_M(x-\cdot)$ over each interval
+gives
+\[
+ \norm{V_M*((f+g)dx-\xi_g)}_\infty\le20\pi M/J .
+\]
+This map has a fixed point in the stated ball. In each nonzero
+mode through $M$ the fixed point equation cancels $\widehat g$
+and gives the desired equality.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{C}]
+For $M\ge n$ and either even $n\ge4$ or odd $n\ge7$ take
+$N=\lceil2^{14}M/n\rceil$. For even $n$ apply
+Lemma~\ref{quant} to $\rho$ with $J=nN/2$, symmetrize each node
+to a pair and distribute $n/2$ pairs per matrix. In odd size
+take one triple of angles $(j/N,j/N,-2j/N)$ in matrix $j$,
+$0\le j<N$. The pooled triple law $\gamma$ is the mixture of
+two uniform grids of sizes $N$ and $N/\gcd(N,2)$, with weights
+$2/3$ and $1/3$. For a grid of size $k$, convolution with $V_M$
+has supremum at most $1+4M/k$ by counting surviving modes.
+Thus the density
+\[
+ f=\frac{\rho-(3/n)V_M*\gamma}{1-3/n}
+\]
+has integral one and is at least $1/4$ since
+$1-5/n-24M/(nN)\ge1/4$ for $n\ge7$. It is even.
+Use $J=(n-3)N/2$ nodes for $f$ and distribute the symmetrized
+pairs in the remaining slots. The reproduction property gives
+precisely the desired pooled moments. All matrices have
+determinant one. Both values of $J$ exceed $160\pi M$.
+It remains to justify the stated count in the two small odd
+sizes. For $n=3,5$ take $J=1024M$ and $4J$ matrices. Use
+$3J$ triples $(t,t,-2t)$ with $t$ drawn from an equal rule for
+$f_1$ and $J$ triples $(t+u,t-u,-2t)$ with a rule for $f_2$,
+where
+\[
+ u=1/(4n),\qquad f_1=1+(13/12)c_n+(1/4)c_{2n},
+ \qquad f_2=1+(3/4)c_{2n}.
+\]
+Writing $y=c_n$ gives $f_1=3/4+(13/12)y+y^2/2\ge1/6$.
+Both rules exist through $2M$ by Lemma~\ref{quant}, since
+$3J\ge480\pi M$ and $J\ge320\pi M$ for $f_2\ge1/4$.
+The shifted pair contributes $2e(kt)\cos(2\pi ku)$.
+At $k=n$ the mean triple
+trace is
+$(3/4)(13/12+1/8)+(1/4)(3/8)=1$.
+At $2n$ the shifted pair reverses sign and the contribution
+is $(3/4)(1/4)-(1/4)(3/4)=0$. All other tested modes vanish
+since $n$ is odd. In size five add one opposite pair per matrix
+from the uniform $4J$-grid. The count $4096M$ is at most
+$2^{15}M/n$ in both sizes.
+\end{proof}
+
+For $\SU(2)$ each trace test is a character difference
+$\chi_k-\chi_{k-2}$, with $\chi_{-1}=0$ and $\chi_k$ the
+degree $k$ symmetric power character. Indeed on eigenvalues
+$z,z^{-1}$ this character is $\sum_{j=0}^k z^{k-2j}$,
+the alternant quotient in Section~\ref{rules}. Conversely
+$\chi_k$ is a sum of these power traces and possibly a constant.
+Thus at zero tolerance the character construction and lower
+bound below give order $M^3$. Indeed all tested characters are
+even trigonometric polynomials in the angle with frequencies at most
+$M$, by invariance under swapping the eigenvalues. Conversely
+each $\chi_k$ occurs in the $k$th tensor power and is irreducible
+by the norm calculation in Section~\ref{rules}.
+The trivial group $\SU(1)$ always requires one point.
+
+\subsection{A cyclotomic rule through degree twice the size minus one}
+An explicit special unitary example also tests the sign of the
+exceptional moment. For odd $n\ge3$ take one $1$ and $(n-1)/2$
+pairs $(i,-i)$ as a list of $n$ phases $y_j$. For even $n\ge6$
+take $-1$, the three cube roots of unity, one pair $(1,-1)$
+and $(n-6)/2$ pairs $(i,-i)$. In each case the product is
+one and the sum is $(-1)^{n-1}$. Choose $n$th roots $z_j$
+of these phases and multiply one root by the inverse of their
+product, an $n$th root of unity. The $n$ diagonal matrices
+obtained by multiplying every adjusted root by the same $n$th
+root of unity have determinant one. Averaging their traces kills
+all frequencies below $2n$ except $n$, where the answer is the
+required sum. This example gives explicit algebraic entries,
+whereas the fixed point proof gives the better size bound
+as $n$ grows in this range.
+
+\section{Fluctuations of powers and finite designs}
+
+\begin{theorem}[Haar powers]\label{D}
+For Haar $U\in\U(n)$ and an integer $m\ge1$, put $X=L_{U^m}$,
+$J=\lfloor n/m\rfloor$. Then
+\begin{align*}
+ \E|\tr(U^k)|^2&=\min(k,n)\qquad(k\ge1),\\
+ \E W_2(X,dx)^2
+ &=\frac{m\sum_{k=1}^{J}1/k+n\sum_{k>J}1/k^2}
+             {2\pi^2 n^2}=:V .
+\end{align*}
+For $0<\epsilon<1$, simultaneously $W_p(X,dx)\le
+\sqrt{V/\epsilon}$ for $1\le p\le2$ and
+$W_p(X,dx)\le 2^{2/p-1}(V/\epsilon)^{1/p}$ for $2<p<\infty$
+with probability at least $1-\epsilon$.
+\end{theorem}
+\begin{proof}
+For $n=1$ the trace has modulus one. For $n\ge2$ the joint
+determinant in Lemma~\ref{density} uses the orthonormal
+list $e(jx)$, $0\le j<n$. The ordered two-point intensity,
+counting distinct indices, is
+$n^2-|\sum_{j<n}e(j(x-y))|^2$. Indeed expanding the determinants
+and integrating the remaining coordinates leaves two permutations
+on the two unmatched indices, with opposite signs. Integration
+against $e(k(x-y))$ and addition of the $n$ diagonal terms
+gives $n-(n-k)_+$.
+
+We derive the circular identity of \cite{Gr,Bo} in turns.
+For any probability $\sigma$ and uniform reference,
+\eqref{area} at order two gives $\int F^2$. To see optimality
+let $\phi$ be a periodic primitive of $-2F$, which exists since
+$F$ has mean zero. For fixed $t$ the function
+$(x-t)^2-\phi(x)$ has derivative $2(x+F(x)-t)$ almost everywhere,
+which changes sign from negative to nonnegative at the generalized
+inverse of $x+F(x)$ at $t$. Denote the minimum over the line by
+$\psi(t)$. It is periodic, and minimizing over translates gives
+$\phi(x)+\psi(t)\le\|x-t\|_\T^2$. At the inverse there is equality
+even for the lifted cost, so integration proves optimality of
+the coupling in Lemma~\ref{cross}. Parseval now gives
+\[
+ W_2(\sigma,dx)^2=\sum_{k\ge1}
+          \frac{|\widehat\sigma(k)|^2}{2\pi^2 k^2}.
+\]
+For completeness, convolve $F$ with $F_L$ from the previous
+section. These convolutions converge at continuity points by
+the kernel bound and are uniformly bounded. The cumulative
+function has only countably many jumps. Integrate their squares
+by orthogonality and take the limit. Inserting the trace
+calculation and summing nonnegative terms proves the formula.
+Apply Markov's inequality to the square, then use monotonicity
+and the diameter bound on a quadratic optimal coupling.
+\end{proof}
+
+For $m\ge n$ the expression is $1/(12n)$, as also follows
+by applying the series identity to $\delta_0$ and integrating
+the squared sawtooth. For $m<n$ the numerator lies between
+$m\log(J+1)+n/(J+1)$ and $m(1+\log J)+n/J$ by integral
+comparison. These finite-size identities distinguish the
+fluctuation of a single spectrum from its exactly uniform mean.
+
+\begin{corollary}[Tests for designs and paired groups]
+A law matching Haar on entries and their conjugates through
+bidegree $(T,T)$ on $\U(n)$ satisfies
+\[
+ \E W_2(L_{U^m},dx)^2
+ \le\frac{1}{2\pi^2}\left(
+ \sum_{k=1}^{K}\frac{\min(mk,n)}{n^2k^2}+\frac1K\right),
+ \quad K=\lfloor T/m\rfloor\ge1 .
+\]
+For $m\ge1$, $0<\epsilon<1$ and Haar $U$ in a paired group of
+rank $r$, with probability
+at least $1-\epsilon$, the law $\delta_{U^m}$ satisfies the
+first $M$ trace tests against $H$ with common error
+$2+2\sqrt{rM/\epsilon}$.
+\end{corollary}
+\begin{proof}
+In the first assertion each squared trace through $K$ is tested,
+and the remaining normalized traces have modulus at most one.
+An additive error $\zeta$ on each squared trace increases the
+bound by at most $\zeta/(12n^2)$.
+For the second assertion let $P(x,y)=\sum f_j(x)f_j(y)$ be
+the kernel of the real orthonormal list on the folded interval
+from Lemma~\ref{density}. The same two-index expansion gives
+variance for $\sum_i f(x_i)$ equal to
+\[
+ \int f(x)^2P(x,x)\dd x-
+ \sum_{i,j}\left(\int f f_i f_j\dd x\right)^2 ,
+\]
+where the measure is normalized folded length. Taking
+$f=2c_{mk}$ gives at most $4r$. The fixed eigenvalue contributes
+no variance. The variable Haar traces have means of modulus at
+most one by the table, hence the change of means costs at most
+two. Chebyshev's inequality and summation over $M$ tests finish.
+\end{proof}
+In particular Theorem~\ref{A} applies on that event with
+$a=\min(1,(1+\sqrt{rM/\epsilon})/r)$. For the unitary ensemble
+the first identity of Theorem~\ref{D} likewise gives simultaneous
+trace bounds $\sqrt{M\min(mk,n)/\epsilon}$ for $1\le k\le M$.
+These are second-moment estimates, without a Gaussian approximation.
+
+\section{Equal weights for characters}\label{rules}
+
+Use $\U(n)$ or $\SU(n)$ with $n\ge2$. Define degree at most
+$M$ to mean occurring in a tensor product of at most $M$ copies
+in total of the defining module and its dual, including all
+smaller degrees. Let $N_\chi$ be the minimum equal sample size
+for absolute error $\eta$ on these irreducible characters.
+Write
+\[
+ k=n\ \text{or}\ n-1,\quad A=n(n-1),\quad D=k+A,\qquad
+ L=8(M+n),\quad l=1+\lfloor M/(2n^2)\rfloor ,
+\]
+where $k$ is the torus dimension. Put
+\[
+ C_n=4^{n^2}(2\pi)^A 2^k/n!,\qquad
+ c_n=4^{-2n^2}(2n)^{-A}(16n^2)^{-k}/n!.
+\]
+
+\begin{theorem}[Character rules]\label{E}
+With this degree convention, for every $\eta\ge0$,
+\[
+ \max\left(1,\frac{(c_n l^{-D}-\eta)_+}
+                         {(C_n l^{-D}+\eta)^2}\right)
+ \le N_\chi \le
+ \left\lceil 8\cdot 256^k n!\,(nL/4)^A L^k\right\rceil .
+\]
+In particular the exponent in $M$ is $D$ at zero error,
+also for $\eta\le c_n l^{-D}/2$ with $n$ fixed.
+On $\U(n)$ one additionally has $Q^{N_\chi}>\lfloor M/n\rfloor$
+if $Q\ge2$ is integral and $\eta<1-2\pi^2/Q^2$.
+\end{theorem}
+
+\subsection{Algebra of the tests}
+
+Here are details connecting this convention with symmetric
+polynomials. Write $\delta=(n-1,n-2,\ldots,0)$ and
+$A_b=\det(z_i^{b_j})$. For integral nonincreasing $\lambda$ the
+quotient $S_\lambda=A_{\lambda+\delta}/A_\delta$ is a symmetric
+Laurent polynomial. After removing a determinant power this follows
+by divisibility by each difference $z_i-z_j$ over the integers,
+since an alternating polynomial vanishes on each diagonal.
+It is a virtual character, meaning an integral linear combination
+of characters. Indeed a symmetric integral polynomial is an
+integral polynomial in elementary symmetric functions by subtracting
+its leading symmetric terms in lexicographic order. For leading
+partition $a$ use the product of elementary functions with powers
+$a_i-a_{i+1}$, $a_{n+1}=0$, preserving total degree.
+These functions are exterior-power characters by diagonalization,
+and exterior powers occur in tensor powers by antisymmetrization.
+
+The squared Haar norm of $S_\lambda$ is one on either group
+by integrating $|A_{\lambda+\delta}|^2/n!$. In special unitary
+size the two exponent lists have the same sum so a constant
+difference must vanish. Irreducible characters are orthonormal.
+Averaging on the space of maps between two representations projects
+onto intertwiners, and its trace integrates the product of one
+character and the other's conjugate. A nonzero intertwiner of
+irreducibles is invertible by kernel and image, and a commuting
+endomorphism is scalar by subtracting an eigenvalue. Orthogonal
+complements give decomposition. Thus $S_\lambda$ is up to sign
+a single character, with positive sign by
+\begin{equation}\label{weyl}
+ S_\lambda(1)=\prod_{i<j}
+ \frac{\lambda_i-\lambda_j+j-i}{j-i}.
+\end{equation}
+To check the evaluation set $z_i=\exp(t x_i)$ with distinct
+$x_i$. In the determinant series the least nonvanishing powers
+are a permutation of $0,\ldots,n-1$, since repeats give proportional
+columns. The two Vandermondes in $x$ and in the exponents result
+by expansion, and the former and all factorials cancel in the ratio.
+
+For nonincreasing integral $\lambda$ we will
+need the degree bound $\sum|\lambda_i|$. To see it without using
+a classification theorem, let $m_\lambda$ be the sum over the
+distinct permutations of $\lambda$ of the corresponding Laurent
+monomial. This is a virtual character of degree at most
+$\sum|\lambda_i|$. Multiply the monomial symmetric functions of
+the positive parts in $z$ and of the negative magnitudes in
+$z^{-1}$, padding by zeros. The disjoint assignments give
+$m_\lambda$ with coefficient one, and overlaps have strictly
+smaller absolute degree. Induct, using the ordinary polynomial
+argument above for each factor.
+Now
+\[
+ m_\lambda A_\delta=\sum_{a\in{\rm orb}(\lambda)} A_{\delta+a}.
+\]
+Sorting the exponents and discarding repetitions gives a signed
+sum of alternants. The decreasing list $\delta+\lambda$ occurs
+once, by strict rearrangement against the strictly decreasing
+$\delta$ (swap each inverted pair to increase the dot product).
+Every other sorted list gives a strictly smaller partition in
+dominance order after subtracting $\delta$, since the largest
+$j$ entries sum to at most the separate largest $j$ sums.
+Its absolute degree cannot increase, since the sum of positive
+parts is the maximum partial sum and the total is unchanged.
+Triangular induction in this finite set gives the claimed degree
+for $S_\lambda$. The same argument shows that a symmetric Laurent
+polynomial with nonnegative coefficients summing to one, supported
+in absolute degree at most $M$, expands in tested characters with
+sum of absolute coefficients at most one. Indeed for each orbit
+average divide the displayed alternant sum by the orbit size.
+Conversely a tested character on the torus only uses weights of
+absolute degree at most $M$, being a subrepresentation of a tensor
+product. On the special torus a weight has a representative $a$
+with $\sum|a_i|\le M$ and free frequencies $a_i-a_n$, each of
+modulus at most $M$. Lifting each term this way and averaging
+over permutations gives a symmetric Laurent lift with the same
+degree bound, since permutations preserve the character.
+
+\subsection{A lower bound from a localized test}
+
+Set $f=\prod_{j=1}^n K_l(u_j)^n$. Both $f$ and $f^2$ have
+nonnegative Fourier coefficients of sum one and absolute degree
+at most $2n^2(l-1)\le M$ before restriction. The preceding
+argument bounds each integration error by $\eta$. We claim
+\[
+ \int f\dd H\le C_n l^{-D},\qquad \int f^2\dd H\ge c_n l^{-D}.
+\]
+Indeed writing $y_j=l\|u_j\|_\T$ gives
+$|z_i-z_j|\le (2\pi/l)(1+y_i)(1+y_j)$.
+Since $K_l(u_j)\le4/(1+y_j)^2$, the remaining factors after
+bounding the squared Vandermonde are $(1+y_j)^{-2}$. Drop the
+dependent factor if present and integrate, at cost at most $2/l$
+per coordinate. For the lower bound take free coordinates within
+$1/(32n^2l)$ of $(j-(n+1)/2)/(4nl)$. These centres sum to
+zero, so even the dependent angle is within $1/(32nl)$ of
+its centre. All angles have modulus below $1/(2l)$, with
+separations at least $1/(8nl)$ and below $1/2$. Each $K_l$
+is at least $1/4$ and each chord at least $1/(2nl)$.
+This gives the claimed constants. For $N$ equal nodes,
+$\operatorname{avg}(f^2)\le N(\operatorname{avg} f)^2$ by
+nonnegativity. Substitution proves the lower bound.
+The determinant bound follows from the cube argument since
+$\det^j$ occurs in degree $nj$.
+
+\subsection{Continuous rounding on a torus grid}
+
+We prove the upper bound including the dimension factor.
+Take the product grid of mesh $1/L$ in the $k$ free variables,
+shifted in coordinate $i$ by $(i-(n+1)/2)/(nL)$. In the special
+case the dependent coordinate has the required shift modulo
+$1/L$. Every pair of angles has circular separation at least
+$1/(nL)$. Hence the density $W=|\Delta|^2/n!$ on the grid
+satisfies
+\[
+ W\ge m_0=(4/(nL))^A/n!.
+\]
+Its free frequencies have coordinate magnitudes at most $2(n-1)$.
+Grid averages equal integrals for any polynomial with coordinate
+frequencies strictly below $L$ in modulus, by geometric summation.
+
+Order the $L^k$ grid vertices $v_i$ in a path with successive
+vertices one mesh step apart. Such a path is obtained by traversing
+successive parallel slices in alternating directions, inducting
+from dimension one. For a real mean-zero trigonometric polynomial
+$g$ of coordinate frequencies $<2M$ in modulus with
+$\norm g_\infty\le m_0/2$, define
+\[
+ b_i=(W(v_i)+g(v_i))/L^k,\qquad
+ \beta_g=\sum_i b_i\delta_{v_i}.
+\]
+The masses sum to one. Let $N$ be the stated upper bound, so
+$Nb_i\ge2$. Partition $[0,N]$ into consecutive pieces of lengths
+$Nb_i$. For each unit interval $[j-1,j]$ place one node at
+the corresponding vertex if contained in a piece. If split
+between pieces, interpolate along the joining edge using the two
+lengths as barycentric weights. This defines a continuous
+empirical probability $\xi_g$ as a function of $g$, since a
+boundary passing an integer gives the same limiting vertex.
+Each split interval meets exactly two pieces since $Nb_i\ge2$.
+Only one unit interval per internal boundary can contribute a
+discrepancy.
+
+Let $V(x)=\prod_{i=1}^k V_M(x_i)$. We detail the rounding error.
+For any grid translate in one coordinate,
+\[
+ \sum_v\ \sup_{|y-v|\le1/L}|V_M(x-y)|\le256L ,
+\]
+where $v$ ranges over its $L$ points and distances are circular.
+Indeed $|V_M(t)|\le5M\min(1,(M\|t\|_\T)^{-2})$.
+At most $4L/M+2$ grid points have distance at most $2/M$.
+In each further band $j/M<\|x-v\|_\T\le(j+1)/M$,
+$j\ge2$, there are at most $2L/M+2$ points, contributing at
+most $5M/(j-1)^2$ each. Summing with $\sum j^{-2}\le2$
+proves the estimate. Multiplication bounds the sum of local
+suprema over the product grid. Charging each split interval
+to its first vertex gives
+\[
+ \norm{V*(\beta_g-\xi_g)}_\infty\le 2(256L)^k/N\le m_0/2.
+\]
+The map on the left before taking the norm is continuous with
+mean zero and frequencies in the prescribed box. Take a fixed
+point as in Section~\ref{sampling}. For every free frequency in the $M$-box,
+$\widehat{\beta_g}=\widehat W+\widehat g$ by grid exactness,
+since $L> M+\max(2M,2n-2)$. Reproduction by $V$ cancels the
+correction, giving $\widehat{\xi_g}=\widehat W$ there.
+Turning the grid-path nodes into diagonal matrices integrates
+every tested character, proving Theorem~\ref{E}.
+
+\subsection{Further bounds at positive tolerance}
+There are at most $(2M+1)^k$ distinct tested characters by
+orthogonality and the free frequency box, and each dimension is
+at most $n^M$ by the tensor construction. The independent-node
+argument of Theorem~\ref{C} therefore gives
+\[
+ N_\chi\le
+ \left\lceil 4 n^{2M}\eta^{-2}\log(8(2M+1)^k)\right\rceil
+ \quad(\eta>0).
+\]
+One can also replace $n^M$ by $(2M+n)^{A/2}$ whenever smaller.
+Indeed multiplying a symmetric weight expansion of a tested
+character by $A_\delta$ and sorting as above expresses it in
+$S_\lambda$ with $|\lambda_i|\le M$ (adding a vector bounded
+by $M$ moves each order statistic by at most $M$).
+Orthogonality forces some summand to represent the character.
+Apply \eqref{weyl}. Neither upper estimate identifies the optimal
+dependence on a general tolerance.
+
+\section{Arithmetic transfers}
+
+\subsection{A hyperelliptic ensemble}
+Let $q$ be an odd prime power, $g\ge1$, $d_0=2g+1$, and let $f$ run uniformly
+over monic squarefree polynomials of degree $d_0$ over $\F_q$.
+For an odd prime power $Q$ write $\chi_Q$ for the quadratic
+character, extended by zero. Define
+\[
+ S_k(f)=\sum_{x\in\F_{q^k}}\chi_{q^k}(f(x)).
+\]
+The affine point count of $y^2=f(x)$ is $q^k+S_k(f)$.
+We first justify directly the spectral interpretation needed
+here, to keep the dependence on the arithmetic input visible.
+For the wider setting see Katz and Sarnak \cite{KS} and for
+stronger trace ranges see Rudnick \cite{Ru}.
+
+\begin{lemma}\label{point}
+There is a paired unitary spectrum of size $2g$ whose $k$th
+power sum is $-q^{-k/2}S_k(f)$ for every $k\ge1$.
+\end{lemma}
+\begin{proof}
+We give an elementary auxiliary polynomial argument using
+Stepanov's method. Over
+$\F_Q$, $Q=q^k$, work modulo $y^2=f(x)$ and assign weights
+$2,d_0$ to $x,y$. Reduced monomials $x^i y^j$, $j=0,1$, have
+distinct weights. The maximal weight of a nonzero reduced
+polynomial is additive under multiplication by the leading term
+rule, also for a nonsquare constant multiple of $f$.
+The space of weight at most $m\ge d_0$ has dimension $m+1-g$.
+For $Q\ge(10d_0)^2$ set
+\[
+ T=\lfloor\sqrt Q\rfloor,\qquad m=Q-1,\qquad B=T+10d_0 .
+\]
+Form an auxiliary polynomial $\sum c_{uv}u v^Q$ using reduced
+monomials of weights at most $m,B$ respectively. Their distinct
+leading weights give $(Q-g)(B+1-g)$ independent terms.
+
+Substitute $x+z$ for $x$ and the formal square root $y(z)$ of
+$f(x+z)$ starting at $y$ for $y$, in the fraction field.
+The coefficients are determined recursively by dividing by
+$2y$. For each $j\ge0$ the coefficient of $z^j$ in $u(x+z,y(z))$
+multiplied by $f^j$ has weight at most $m+2d_0 j$ and is
+polynomial. Indeed $y(z)/y$ has square $f(x+z)/f(x)$,
+and its $j$th coefficient has denominator $f^j$ and numerator
+of ordinary $x$-degree at most $d_0 j$ by the coefficient
+recursion. The binomial expansion of the $x$ factor gives
+the assertion. For $j<T$ the $Q$th power factor contributes
+only its constant term, which at rational points equals $v$.
+Impose that the cleared coefficient with this replacement
+vanish identically for each $j<T$. This costs at most
+\[
+ T(m+B+1+d_0 T)<(Q-g)(B+1-g)
+\]
+linear conditions, summing $m+B+2d_0j+1$ over $0\le j<T$.
+After subtracting $QT$ the left side is at most $(2+d_0)Q$
+since $B\le2T$. The right side exceeds $9d_0Q$ since
+$g\le d_0/2$ and $B+1\le Q$.
+A nonzero solution therefore vanishes to order at least $T$
+at every rational affine point with $y\ne0$.
+
+The product of this solution and its conjugate under $y\mapsto-y$
+is a nonzero polynomial in $x$ of degree at most $m+QB$.
+At each split nonbranch value the two series contribute both
+orders. Thus the number of affine rational points is at most
+$d_0+(m+QB)/T$. Applying this also to a nonsquare twist, whose
+character sum has the opposite sign, gives
+$|S_k(f)|\le 32d_0\sqrt Q$. Smaller $Q$ satisfy the same
+inequality by the trivial bound.
+
+We supply the degree and product argument. In formal series put
+\[
+ P(t)=\exp\left(\sum_{k\ge1}S_k(f)t^k/k\right)
+ =\sum_{h\ {\rm monic}}\chi_q(\operatorname{Res}(h,f))t^{\deg h}.
+\]
+Here the resultant is the product of $f$ over the roots of $h$
+with multiplicities. Multiplicativity gives an Euler product
+over monic irreducibles. Taking its logarithm proves the equality
+since a degree $j$ orbit contributes its $j$ roots when $j\mid k$,
+and the extension character is the base character of the norm,
+by raising to $(q^k-1)/2$. Swapping the two root products gives
+the sign $(-1)^{d_0\deg h}$. Up to this degree-dependent character
+factor the summand is therefore $\psi(h\bmod f)$, the product of
+the quadratic characters on the field factors of $\F_q[x]/(f)$.
+This product description follows by reduction modulo the distinct
+irreducibles, with inverse given by Bezout identities.
+Coefficients from degree $d_0$ on vanish by uniform residues.
+
+The coefficient in degree $d_0-1$ has absolute value $q^g$.
+To see this let $\ell$ extract the coefficient of $x^{d_0-1}$
+in the reduced representative and let $\theta$ be a nontrivial
+additive character of $\F_q$ (use a nonzero linear functional
+to the prime field). On each field factor $\ell$ is nonzero.
+Indeed a nonzero element supported on that factor stays there
+when multiplied by the power of $x$ needed
+to reach degree $d_0-1$ without reduction. Thus
+$\sum_u\psi(u)\theta(\ell(u))$ has modulus $q^{d_0/2}$ by
+factorization. For a field of size $s$ the squared modulus of
+such a quadratic sum is $s$, by setting one nonzero summation
+variable equal to the other times $v$ and summing the additive
+character, giving $s-1$ at $v=1$ and $-1$ otherwise.
+On the other hand scaling by $a\in\F_q^\times$ multiplies
+$\psi$ by $\chi_q(a)$ since $d_0$ is odd. The fibre sum at zero
+vanishes and the complete sum is the fibre sum at one times a
+quadratic sum of modulus $\sqrt q$. This proves the assertion.
+
+Write $P(t)=\prod_{i=1}^{2g}(1-\alpha_i t)$. The exponential
+series converges without zeros for $|t|<q^{-1/2}$ by the point
+bound. Hence $|\alpha_i|\le\sqrt q$, with equality for all
+by the product. The real roots of each sign have even multiplicity
+as well. Indeed the leading coefficient is positive, as we now
+check. The fibre sum at one is over monic polynomials of even
+degree $2g$. For the sign use a quadratic form calculation.
+The complete sum just used equals
+$\sum_u\theta(\ell(u^2))$ since on every field factor the
+number of square roots is one plus the quadratic character and
+the additive sum is zero. In the monomial basis the matrix of
+$\ell(uv)$ is zero below total degree $2g$ and one on the
+antidiagonal, with determinant $(-1)^g$. Diagonalizing by
+successive orthogonal splitting (in odd characteristic a nonzero
+symmetric form has some nonzero diagonal value in a suitable
+basis) gives complete sum $\chi_q((-1)^g)G^{2g+1}$ with
+$G=\sum_a\chi_q(a)\theta(a)$. Since $\overline G=\chi_q(-1)G$
+and $|G|^2=q$, division by $G$ gives $q^g$. Nonreal pairs have
+positive product, so the number of negative real roots is even,
+and the even degree gives the same conclusion for positive roots.
+Consequently the normalized roots pair with their inverses and
+give a symplectic diagonal spectrum. Logarithmic expansion
+gives the stated power sums.
+\end{proof}
+
+\begin{proposition}\label{arith}
+For $1\le k\le g$ the mean spectra in Lemma~\ref{point}
+satisfy the trace tests against $\Sp(2g)$ with
+\[
+ \eta_k=\frac{k}{2(1-q^{-1})}q^{-k/2}
+       +\frac{q^{\,k/2-1-\lfloor(d_0-k)/2\rfloor}}
+                       {(1-q^{-1})^2}.
+\]
+In particular Theorem~\ref{A} applies with $M=g$ and
+$a=\min(1,6/(2g\sqrt q))$.
+\end{proposition}
+\begin{proof}
+The number of monic squarefree polynomials of degree $d_0$ is
+$q^{d_0}(1-q^{-1})$, by taking the coefficient of
+$(1-qt^2)/(1-qt)$, the product of $1+t^{\deg P}$ over primes
+by unique factorization. For $x$ of degree $j\mid k$ with
+$k/j$ even, the character value is one except at zeros.
+These points comprise exactly $\F_{q^{k/2}}$ when $k$ is even,
+and none otherwise. Each vanishing probability is at most
+$q^{-j}/(1-q^{-1})$ by divisibility, and there are at most
+$q^j$ points per degree. There are at most $k/2$ such degrees.
+After multiplication by $-q^{-k/2}$ this yields the Haar term
+$-\one_{2\mid k}$ and the first error.
+
+Otherwise insert the squarefree indicator
+$\sum_{A^2\mid f}\mu(A)$ over monic polynomials, where $\mu$
+vanishes on nonsquarefree inputs and equals the alternating sign
+by number of prime factors on the others. The identity follows
+by multiplying $1-1$ over repeated primes. For $\deg A=i$,
+write $f=A^2B$. When $d_0-2i\ge j$ the monic $B$ values at
+$x$ are uniform, and the nontrivial character sums to zero.
+The remaining absolute sum per point is bounded by
+$\sum_{i>(d_0-k)/2}q^{d_0-i}$. Divide by the family size and
+multiply by at most $q^{k/2}$ after normalization. This gives
+the second term. For $k\le g$ the exponent is at most $-1$,
+and $k q^{-(k-1)/2}\le2$ by successive ratios, proving the
+stated simplification.
+\end{proof}
+
+\subsection{Kloosterman data and the external input}
+
+Fix $G=\U(n)$ or $\SU(n)$ and let $H$ be its own Haar law.
+For any law $\lambda$ of conjugacy classes in $G$ satisfying
+$|\lambda(\chi)|\le A_0\chi(1)$ for nontrivial irreducibles,
+\begin{equation}\label{transfer}
+ |\lambda(\tr U^k)-H(\tr U^k)|\le A_0 n^k .
+\end{equation}
+Indeed the trace of $U^{\otimes k}$ times cyclic permutation of
+the factors equals $\tr U^k$ by summing diagonal entries.
+Decompose the tensor power into irreducibles. The cyclic operator
+commutes with the action, so by the intertwining argument its
+diagonal blocks on each multiplicity space have trace of modulus
+at most the multiplicity. The trivial part cancels and summing
+dimensions proves \eqref{transfer}.
+
+For odd $n\ge7$ in odd characteristic, the specific input for
+the classical rank $n$ Kloosterman family with nontrivial additive
+character $\theta$ is Katz's theorem \cite[(13.5.1.1), Theorem 13.5.3]{Ka}.
+In the weight-zero normalization the classes $U_t$ are in
+$\SU(n)$. Their first $n$ power sums specify them by Newton's
+identities. For $1\le k\le n$ these are
+\[
+ \tr(U_t^k)= q^{-k(n-1)/2}
+ \sum_{\substack{x_i\in\F_{q^k}^\times\\x_1\cdots x_n=t}}
+ \theta\bigl(\tr_{\F_{q^k}/\F_q}(x_1+\cdots+x_n)\bigr).
+\]
+The sign $(-1)^{n-1}$ is positive. For uniform $t\in\F_q^\times$
+the character bound holds with $A_0=\sqrt q/(n(q-1))$.
+We use this identification and estimate as external arithmetic
+inputs. By \eqref{transfer} the common trace error through any
+$M\ge1$ is at most $A_0 n^M$. Dividing by $s=n$ in
+Theorem~\ref{A} gives
+\[
+ W_p(\mu_\lambda,\nu)\le
+ \min\{1/2,2^{150}(M^{-1}+B_p)\},
+ \qquad a=\min(1,n^{M-2}\sqrt q/(q-1)).
+\]
+For example when $q\ge n^4$ take $M=\lfloor\log q/(4\log n)\rfloor$,
+giving $a\le2n^{-2}q^{-1/4}$. This transfer gives convergence
+when $\log n/\log q$ tends to zero. It concerns the expected
+eigenvalue measure, with no inference on a choice of eigenvectors.
+
+\section*{Data and Code Availability}
+The accompanying standard-library Python program uses rational
+and integer arithmetic to check finite instances of the geometric,
+spectral and quadrature calculations, including deliberately
+altered data. The two source editions have identical contents.
+No numerical data are needed for the proofs.
+
+\begin{thebibliography}{99}
+\bibitem{Bo} B. Borda, \emph{Eigenvalues of random matrices from
+compact classical groups in Wasserstein metric}, Electron. J. Probab.
+\textbf{29} (2024), no. 156.
+\bibitem{BC} B. Borda and J.-C. Cuenin, \emph{Smoothing inequalities
+for transport metrics in compact spaces}, arXiv:2510.21380.
+\bibitem{DS} P. Diaconis and M. Shahshahani, \emph{On the eigenvalues
+of random matrices}, J. Appl. Probab. \textbf{31A} (1994), 49--62.
+\bibitem{EMO} U. Etayo, J. Marzo and J. Ortega-Cerd\`a,
+\emph{Asymptotically optimal designs on compact algebraic manifolds},
+Monatsh. Math. \textbf{186} (2018), 235--248.
+\bibitem{GP} S. Gilboa and R. Peled, \emph{Chebyshev-type quadratures
+for doubling weights}, Constr. Approx. \textbf{45} (2017), 193--216.
+\bibitem{Gr} C. Graham, \emph{Irregularity of distribution in
+Wasserstein distance}, J. Fourier Anal. Appl. \textbf{26} (2020), no. 75.
+\bibitem{Jo} K. Johansson, \emph{On random matrices from the compact
+classical groups}, Ann. of Math. (2) \textbf{145} (1997), 519--545.
+\bibitem{Ka} N. M. Katz, \emph{Gauss Sums, Kloosterman Sums, and
+Monodromy Groups}, Annals of Mathematics Studies 116,
+Princeton University Press, 1988.
+\bibitem{KS} N. M. Katz and P. Sarnak, \emph{Random Matrices,
+Frobenius Eigenvalues, and Monodromy}, American Mathematical
+Society Colloquium Publications 45, 1999.
+\bibitem{Ku} A. B. J. Kuijlaars, \emph{Chebyshev-type quadrature
+for Jacobi weight functions}, J. Comput. Appl. Math.
+\textbf{57} (1995), 171--180.
+\bibitem{MM} E. S. Meckes and M. W. Meckes, \emph{Spectral measures
+of powers of random matrices}, Electron. Commun. Probab.
+\textbf{18} (2013), no. 78, 1--13.
+\bibitem{OV} F. Otto and C. Villani, \emph{Generalization of an
+inequality by Talagrand and links with the logarithmic Sobolev
+inequality}, J. Funct. Anal. \textbf{173} (2000), 361--400.
+\bibitem{Ru} Z. Rudnick, \emph{Traces of high powers of the Frobenius
+class in the hyperelliptic ensemble}, Acta Arith. \textbf{143} (2010), 81--99.
+\end{thebibliography}
+\end{document}
