@@ -2,15 +2,15 @@
   "title": "Trace information and Wasserstein transport in growing rank",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "version": "1.0.0",
-  "publication_date": "2026-12-29",
+  "version": "2.0.0",
+  "publication_date": "2026-12-30",
   "creators": [
     {
       "name": "omoriray"
     }
   ],
   "license": "MIT",
-  "description": "Rank-explicit transport bounds for expected spectra under uniform trace errors, a full-group obstruction for character data, and equal-weight quadrature for truncated tests. Includes finite-rank Haar calculations and arithmetic applications. The Kloosterman transfer uses Katz's theorem.",
+  "description": "Rank-explicit transport bounds for expected spectra under uniform trace errors, a full-group obstruction for character data, and equal-weight quadrature for truncated tests. Includes the growing-rank transition, power-law density zeros, sharp fixed-field hyperelliptic rates and a Kloosterman power saving using Katz's theorem.",
   "keywords": [
     "Wasserstein distance",
     "Classical groups",

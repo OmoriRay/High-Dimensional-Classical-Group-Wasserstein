@@ -4,8 +4,8 @@ type: software
 title: "Trace information and Wasserstein transport in growing rank"
 authors:
   - name: "omoriray"
-version: "1.0.0"
-date-released: "2026-12-29"
+version: "2.0.0"
+date-released: "2026-12-30"
 license: MIT
 keywords:
   - Wasserstein distance
@@ -18,4 +18,4 @@ preferred-citation:
   authors:
     - name: "omoriray"
   year: 2026
-  notes: "Preprint, version 1.0.0."
+  notes: "Preprint, version 2.0.0."

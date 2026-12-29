@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { closeSync, openSync, readFileSync, readdirSync, statSync } from 'node:fs';
+import { closeSync, openSync, readFileSync, readdirSync, statSync, unlinkSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -8,9 +8,9 @@ process.chdir(fileURLToPath(new URL('../', import.meta.url)));
 const read = path => readFileSync(path, 'utf8').replace(/\r\n/g, '\n');
 const title = 'Trace information and Wasserstein transport in growing rank';
 const author = 'omoriray';
-const pages = 21;
-const version = '1.0.0';
-const date = '2026-12-29';
+const pages = 20;
+const version = '2.0.0';
+const date = '2026-12-30';
 const editions = ['main', 'tlms-submission'];
 const diagnostics = /(?:warning|error)(?:\s*\([^)]*\))?:|(?:LaTeX|Class \S+|Package \S+) Warning|Overfull|Underfull|Missing character:|undefined (?:citations|references)|duplicate destination|^!/im;
 
@@ -33,7 +33,7 @@ assert.deepEqual(keys(/\\author\{([^}]+)\}/g), [author]);
 assert.ok(main.includes('pdfauthor={' + author + '}'));
 assert.ok(main.includes('pdftitle={' + title + '}'));
 assert.ok(main.includes(']{' + title + '}\n\\author'));
-assert.ok(main.includes('\\date{December 29, 2026 (v' + version + ')}'));
+assert.ok(main.includes('\\date{December 30, 2026 (v' + version + ')}'));
 assert.ok(main.includes('hypertexnames=false'));
 assert.ok(main.includes('Methodology and AI Assistance Disclosure'));
 assert.doesNotMatch(main, /verify[_\\]+certificates|scripts\/|\.github\/|\.mjs\b|\.py\b/);
@@ -43,25 +43,38 @@ for (const list of [labels, bib]) assert.equal(list.length, new Set(list).size);
 for (const key of keys(/\\(?:eqref|ref)\{([^}]+)\}/g)) assert.ok(labels.includes(key), key);
 const cited = keys(/\\cite(?:\[[^\]]*\])?\{([^}]+)\}/g);
 assert.deepEqual(new Set(cited), new Set(bib));
-for (const key of ['DS', 'Jo', 'MM', 'OV', 'BC', 'KS', 'Ka', 'Bo', 'Gr', 'EMO', 'GP', 'Ku', 'Ru']) {
+for (const key of ['DS', 'Jo', 'MM', 'OV', 'BC', 'KS', 'Ka', 'Bo', 'Gr', 'EMO', 'GP', 'Ku', 'Ru', 'Bu', 'FH', 'La', 'Mi']) {
   assert.ok(bib.includes(key), key);
 }
-assert.deepEqual(keys(/\\begin\{theorem\}\[[^\]]+\]\\label\{(\w+)\}/g), [...'ABCDE']);
+assert.deepEqual(keys(/\\begin\{theorem\}\[[^\]]+\]\\label\{(\w+)\}/g), [...'ABCEF']);
+assert.deepEqual(keys(/\\begin\{proposition\}\[[^\]]+\]\\label\{(\w+)\}/g), ['D']);
 const compact = main.replace(/\s/g, '');
 for (const formula of [
-  '2^{-60}\\max\\{h,B_p,E_p\\}', '2^{150}(h+B_p+E_p)',
+  '\\WW_p\\asymp\\max\\{h,B_p,E_p\\}',
+  'p_*(\\gamma)=\\frac{3(1+\\gamma)}{2\\gamma}',
+  'b_\\alpha=(a/r^\\alpha)^{1/(\\alpha+1)}', 'p_c=1+1/\\alpha',
+  '\\epsilon=1/(2(1+2/\\alpha))', '\\xi+\\epsilonp\\le-1/2',
   'ar^{-2/3}(1+\\logR)^{2/3}', '(s/d)^{1/p}',
   '(a/r^2)^{1/(3+\\beta)}', '\\sqrt2(1-d^{-1/2})',
+  '-\\DeltaZ=(D/d)Z', '\\Phi(t)\\le\\exp(t^2/(2D))',
+  '\\sqrt2\\exp(p/(8D))', 'p=o(D)',
   '\\U(n)&n^2&n/2&n',
   '\\SU(n)&n^2-1&n/2&(n^2-1)/n',
   '\\SO(d)&d(d-1)/2&(d-2)/4&(d-1)/2',
   '\\Sp(2r)&r(2r+1)&(r+1)/2&(2r+1)/2',
   'N_{\\rmtr}(n,M,0)=\\lceil(M+1)/n\\rceil',
-  'N_{\\rmtr}(n,M,0)\\le\\lceil2^{15}M/n\\rceil', 'N_{\\rmtr}(2,M,0)\\asympM^3',
+  'N_{\\rmtr}(n,M,0)\\ge\\lceil(M+1)/n\\rceil', '\\lceil2^{15}M/n\\rceil', 'N_{\\rmtr}(2,M,0)\\asympM^3',
   '\\frac{m\\sum_{k=1}^{J}1/k+n\\sum_{k>J}1/k^2}{2\\pi^2n^2}',
-  '\\frac{(c_nl^{-D}-\\eta)_+}{(C_nl^{-D}+\\eta)^2}',
+  'M^{-(D+k)/2}', '\\eta\\sqrt{JC_nl^{-D}}',
+  '\\frac{(c_nl^{-D}-e_M)_+}{(C_nl^{-D}+e_M)^2}',
   '8\\cdot256^kn!\\,(nL/4)^AL^k',
-  '-q^{-k/2}S_k(f)', 'A_0=\\sqrtq/(n(q-1))', 'n^{M-2}\\sqrtq/(q-1)',
+  '-q^{-k/2}S_k(f)', 'A_0=\\sqrtq/(n(q-1))',
+  '\\frac{1}{32\\piqg}\\leW_p(\\mu_{g,q},\\nu_g)\\leC/g',
+  'P_0\\ge\\frac{q-2}{q(q-1)}\\ge\\frac1{2q}',
+  '\\sum_{k=1}^g\\frac{\\eta_k}{k}', 'l=\\lfloorg/4\\rfloor',
+  '\\frac{k-j}{k}\\binom{n-1}j\\binom{k+n-j-1}{n-1}',
+  'W_\\infty(\\mu_\\lambda,\\nu)\\lesssim_nq^{-1/(2n)}',
+  'X=q^{1/(2n)}\\ge32', 'W_\\infty(\\mu_\\lambda,\\nu)\\lesssim1/(nX)',
 ]) assert.ok(compact.includes(formula), 'Review changed formula ' + formula);
 
 const zen = JSON.parse(read('.zenodo.json'));
@@ -76,6 +89,9 @@ for (const line of ['cff-version: 1.2.0', 'title: "' + title + '"', 'version: "'
 assert.deepEqual([...cff.matchAll(/- name: "([^"]+)"/g)].map(m => m[1]), [author, author]);
 assert.ok(read('LICENSE').startsWith('MIT License\n\nCopyright (c) 2026 ' + author));
 const readme = read('README.md');
+assert.ok(cff.includes('Preprint, version ' + version + '.'));
+assert.ok(readme.includes('Preprint v' + version + ', December 30, 2026.'));
+assert.ok(read('scripts/verify_certificates.py').includes('v' + version + ' (' + date + ')'));
 assert.ok(readme.startsWith('# ' + title));
 assert.ok(readme.includes(pages + ' pages each'));
 console.log('PASS ASCII, source sync, citations and metadata');
@@ -97,17 +113,29 @@ function run(command, args, file) {
 const checks = run('python', ['scripts/verify_certificates.py'], 'paper/certificates.log');
 const summary = checks.match(/^PASS (\d+ checks including \d+ rejected mutations)$/m);
 assert.ok(summary && readme.includes(summary[1]), checks);
+const hooks = checks.match(/^hook Weyl dimension: (\d+)$/m);
+assert.ok(hooks && Number(hooks[1]) > 2000 && readme.includes(hooks[1] + ' hook'));
 console.log(summary[0]);
-if (process.platform === 'win32') process.env.FONTCONFIG_FILE = resolve('paper/fonts.conf');
-for (const edition of editions) {
-  const base = 'paper/' + edition;
-  run('tectonic', ['--only-cached', '--keep-logs', base + '.tex'], base + '.build.log');
-  const log = read(base + '.log');
-  assert.doesNotMatch(log, diagnostics);
-  assert.ok(log.includes('Output written on ' + edition + '.xdv (' + pages + ' pages,'));
-  const pdf = readFileSync(base + '.pdf');
-  assert.equal(pdf.subarray(0, 5).toString(), '%PDF-');
-  assert.ok(pdf.subarray(-64).includes('%%EOF'));
-  console.log('PASS ' + base + '.pdf, ' + pages + ' pages, clean Tectonic build');
+process.env.SOURCE_DATE_EPOCH = String(Date.parse(date + 'T00:00:00Z') / 1000);
+const config = process.platform === 'win32' && resolve('paper', 'fonts-' + process.pid + '.conf');
+if (config) {
+  writeFileSync(config, '<fontconfig><dir>C:/Windows/Fonts</dir>' +
+    '<cachedir>fontconfig-cache</cachedir></fontconfig>\n', { flag: 'wx' });
+  process.env.FONTCONFIG_FILE = config;
+}
+try {
+  for (const edition of editions) {
+    const base = 'paper/' + edition;
+    run('tectonic', ['--only-cached', '--keep-logs', base + '.tex'], base + '.build.log');
+    const log = read(base + '.log');
+    assert.doesNotMatch(log, diagnostics);
+    assert.ok(log.includes('Output written on ' + edition + '.xdv (' + pages + ' pages,'));
+    const pdf = readFileSync(base + '.pdf');
+    assert.equal(pdf.subarray(0, 5).toString(), '%PDF-');
+    assert.ok(pdf.subarray(-64).includes('%%EOF'));
+    console.log('PASS ' + base + '.pdf, ' + pages + ' pages, clean Tectonic build');
+  }
+} finally {
+  if (config) unlinkSync(config);
 }
 console.log('PASS all checks');

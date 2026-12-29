@@ -1,4 +1,4 @@
-"""Finite exact cross-checks. No floating point, PDF parser or TeX input."""
+"""v2.0.0 (2026-12-30). Finite exact cross-checks. No floating point, PDF parser or TeX input."""
 from collections import Counter
 from fractions import Fraction as F
 from functools import lru_cache
@@ -80,6 +80,17 @@ def geometry():
             for x, y in basis:
                 total.update(multiply(x, y))
             equal("Casimir", total, Counter({(i, i): cas for i in range(d)}))
+            # In the real HS metric the ambient gradient is I/d.
+            grad_sq = d * F(1, d)**2
+            slope = grad_sq / cas
+            equal("MGF derivative", slope, F(1, dim))
+            for p in (F(1), F(3, 2), F(2), F(2*dim+1)):
+                t = -p/2
+                exponent = slope*t*t/2
+                equal("MGF integral", exponent, F(t*t, 2*dim))
+                equal("chord pth root", exponent/p, p/(8*dim))
+                mutate("missing root or half", exponent/p, p/(4*dim))
+            mutate("scaled metric mismatch", grad_sq, F(1, d*d))
             # Compute the Killing form by tracing the actual adjoint maps.
             for x, y in basis:
                 h = sum(pairing(bracket(x, bracket(y, v)), w) for v, w in basis)
@@ -126,6 +137,35 @@ def dimensions():
                 equal("Weyl BCD", dim, comb(d, k) - (comb(d, k-2)
                       if kind == "C" and k >= 2 else 0))
         mutate("symplectic exterior square", comb(2*r, 2)-1, comb(2*r, 2))
+
+
+def hooks():
+    for n in range(2, 14):
+        delta = tuple(reversed(range(n)))
+        for k in range(1, 49):
+            total = signed = 0
+            for j in range(n):
+                powers = shift(delta, j, k)
+                equal("hook collision", len(set(powers)) < n, j >= k)
+                if j >= k:
+                    continue
+                lam = (k-j,) + (1,)*j + (0,)*(n-1-j)
+                equal("hook weight", sorted(powers, reverse=True),
+                      [x+y for x, y in zip(delta, lam)])
+                sign = (-1)**sum(x < y for x, y in combinations(powers, 2))
+                dim = prod(F(lam[a]-lam[b]+b-a, b-a)
+                           for a, b in combinations(range(n), 2))
+                formula = F(k-j, k)*comb(n-1, j)*comb(k+n-j-1, n-1)
+                equal("hook Weyl dimension", dim, formula)
+                if j == 1:
+                    mutate("missing hook factor", dim, formula*k/(k-j))
+                total += dim
+                signed += sign*dim
+            equal("signed hooks at identity", signed, n)
+            equal("hook envelope", total <= 2**(n-1)*comb(k+n-1, n-1), True)
+            if k == n:
+                equal("determinant hook", (dim, sign), (1, (-1)**(n-1)))
+                mutate("retained special determinant", signed-sign, n)
 
 
 def shift(a, i, k):
@@ -181,6 +221,31 @@ def haar():
                 if k == (n if kind in ("U", "SU") else 2*n):
                     mutate("endpoint "+kind, F(value, mass),
                            {"U": 1, "SU": (-1)**n, "B": 0, "C": 0, "D": 1}[kind])
+
+
+def unitary_mgf():
+    # Haar moments by Laurent integration. Scalar rotations kill unequal
+    # numbers of trace and conjugate factors. Compare even Taylor coefficients.
+    for n in range(2, 5):
+        poly = density("U", n)
+        zero = (0,)*n
+        powers = Counter({zero: 1})
+        for j in range(1, 7):
+            nxt = Counter()
+            for a, c in powers.items():
+                for i in range(n):
+                    nxt[shift(a, i, 1)] += c
+            powers = nxt
+            moment = sum(c*d*poly[tuple(x-y for x, y in zip(a, b))]
+                         for a, c in powers.items() for b, d in powers.items())
+            coefficient = F(comb(2*j, j)*moment,
+                            poly[zero]*(2*n)**(2*j)*factorial(2*j))
+            gaussian = F(1, (2*n*n)**j*factorial(j))
+            equal("Haar MGF coefficients", coefficient <= gaussian, True)
+            if j <= n:
+                equal("unitary stable moments", coefficient, gaussian/2**j)
+            if j == 1:
+                mutate("real part omitted", coefficient, gaussian)
 
 
 def witnesses():
@@ -332,6 +397,81 @@ def samples():
         equal("SU2 trace character", char, Counter([-k, k]))
 
 
+def rule_bounds():
+    for n in range(2, 11):
+        for m in (1, n-1, n, n+1, 3*n, 5*n+1):
+            # Exact LDL pivots of the special-unitary Toeplitz moment matrix.
+            mat = [[F(int(i == j)) + F((-1)**(n-1)*int(abs(i-j) == n), n)
+                    for i in range(m+1)] for j in range(m+1)]
+            rank = 0
+            for i, row in enumerate(mat):
+                equal("Toeplitz pivot", row[i] > 0, True)
+                rank += 1
+                for other in mat[i+1:]:
+                    if other[i]:
+                        ratio = other[i]/row[i]
+                        for j in range(i, m+1):
+                            other[j] -= ratio*row[j]
+            equal("Toeplitz ceiling", (rank+n-1)//n, m//n+1)
+            if m == n:
+                mutate("floor rank", (rank+n-1)//n, rank//n)
+        for k in (n-1, n):
+            d = k+n*(n-1)
+            for m in (1, 2*n*n-1, 2*n*n, 4*n*n+1, 1000):
+                ell = 1+m//(2*n*n)
+                # Divide squared Cauchy--Schwarz error by (c_n ell^-D / 2)^2.
+                ratio = F((2*m+1)**k * ell**d, 3**k * 2**d * m**(d+k))
+                equal("character tolerance", ratio <= 1, True)
+                equal("tolerance power", F(d+k, 2)-F(k, 2)+F(d, 2), d)
+                if m == 1000:
+                    mutate("rank factor omitted", F(d, 2)-F(k, 2)+F(d, 2), d)
+
+
+def localized_tests():
+    # l = 2 gives K_2(z)^h = z^(-h) (1+z)^(2h) / 4^h.
+    for n in (2, 3):
+        delta = tuple(reversed(range(n)))
+        zero = (0,)*n
+        m = 2*n*n
+        weyl = density("U", n)
+
+        def integral(h, special):
+            # Independent constant-term calculation against the Weyl density.
+            total = 0
+            for weight, value in weyl.items():
+                for shift in (range(-h, h+1) if special else [0]):
+                    indices = [h+shift-x for x in weight]
+                    if min(indices) >= 0:
+                        total += value*prod(comb(2*h, i) for i in indices)
+            return F(total, factorial(n)*4**(n*h))
+
+        for special in (False, True):
+            rank = n-int(special)
+            for h in (n, 2*n):
+                # Read the strictly decreasing exponents of f A_delta.
+                coeff = Counter()
+                for a in product(range(-h, h+1), repeat=n):
+                    weight = prod(comb(2*h, h+i) for i in a)
+                    for b in permutations(delta):
+                        powers = tuple(x+y for x, y in zip(a, b))
+                        if any(x <= y for x, y in zip(powers, powers[1:])):
+                            continue
+                        sign = (-1)**sum(x < y for x, y in combinations(b, 2))
+                        offset = powers[-1] if special else 0
+                        lam = tuple(x-y-offset for x, y in zip(powers, delta))
+                        coeff[lam] += sign*weight
+                scale = 4**(n*h)
+                equal("localized constant", F(coeff[zero], scale), integral(h, special))
+                norm_sq = F(sum(x*x for x in coeff.values()), scale**2)
+                equal("localized Parseval", norm_sq, integral(2*h, special))
+                l1 = F(sum(abs(x) for x in coeff.values()), scale)
+                count = sum(x != 0 for x in coeff.values())
+                equal("localized character count", count <= (2*m+1)**rank, True)
+                equal("localized Cauchy-Schwarz",
+                      l1*l1 <= count*norm_sq <= count*integral(n, special), True)
+                mutate("missing character count", l1*l1 <= norm_sq, True)
+
+
 def characters():
     # Evaluate the signed alternant expansion of an orbit sum at the
     # identity, and compare its trivial coefficient with direct integration.
@@ -382,12 +522,31 @@ def small_fields():
             u, v = (u*x-v*y+c) % 3, (u*y+v*x) % 3
         return u, v
 
-    for g in (1, 2):
+    def squarefree(poly, derivative):
+        # Euclidean algorithm over F_3 also sees factors of degree 3 and 4.
+        a, b = list(poly), derivative.copy()
+        while b:
+            if not b[-1]:
+                b.pop()
+                continue
+            while len(a) >= len(b):
+                scale = a[-1]*b[-1]  # nonzero elements are self-inverse
+                offset = len(a)-len(b)
+                for i, x in enumerate(b):
+                    a[i+offset] = (a[i+offset]-scale*x) % 3
+                a.pop()
+            a, b = b, a
+        return len(a) == 1
+
+    for g in (1, 2, 4):
         d = 2*g+1
         sums = []
+        zeros = 0
         for coeffs in product(range(3), repeat=d):
             f = coeffs + (1,)
-            derivative = [j*f[j] for j in range(1, d+1)]
+            derivative = [j*f[j] % 3 for j in range(1, d+1)]
+            if g == 4 and not squarefree(f, derivative):
+                continue
             s1 = s2 = 0
             for x, y in product(range(3), repeat=2):
                 u, v = evaluate(f, x, y)
@@ -397,11 +556,19 @@ def small_fields():
                     s1 += (0, 1, -1)[u]
                 s2 += (0, 1, -1)[(u*u+v*v) % 3]
             else:
+                zeros += int(f[0] == 0)
                 sums.append((s1, s2))
                 if g == 1:
                     equal("nonsplit Newton", s1*s1+s2, 6)
         equal("squarefree family", len(sums), 2*3**(d-1))
         equal("odd mean", sum(a for a, _ in sums), 0)
+        if g == 4:
+            p0 = F(zeros, len(sums))
+            bias = 1-F(sum(b for _, b in sums), 3*len(sums))
+            equal("F3 genus four zeros", p0 >= F(1, 6), True)
+            equal("F9 degree two remainder", abs(bias-p0) <= F(1, 12), True)
+            equal("F3 genus four lower", bias/(2*g*4) >= F(1, 32*3*g), True)
+            mutate("reversed bias", -bias >= F(1, 12), True)
         if g == 2:
             trace = -F(sum(b for _, b in sums), 3*len(sums))
             eta = F(1, 2) + F(3, 4)
@@ -415,11 +582,82 @@ def small_fields():
         phases = [sum(row) for row in product(range(1, q), repeat=n)]
         equal("Kloosterman mean", root_sum(q, phases, 1, -1), True)
         mutate("Kloosterman sign", root_sum(q, phases, 1, 1), True)
-        for m in range(1, 6):
-            char_bound_sq = F(q, (n*(q-1))**2)
-            scaled = char_bound_sq*n**(2*m)/n**2
-            equal("Katz normalization", scaled, F(n)**(2*m-4)*q/(q-1)**2)
-            mutate("unnormalized transfer", scaled, char_bound_sq*n**(2*m))
+        char_bound_sq = F(q, (n*(q-1))**2)
+        equal("Katz normalization", char_bound_sq*n*n, F(q, (q-1)**2))
+        mutate("Katz rank omitted", char_bound_sq, F(q, (q-1)**2))
+
+
+def kloosterman():
+    for n, x in product(range(3, 22, 2), (32, 33, 47, 48, 95, 128)):
+        ell = n*x//48
+        m = 4*ell
+        equal("Katz cutoff", ell >= 2 and 96*ell >= n*x, True)
+        bound = 2**(n-1)*comb(m+n, n-1)
+        equal("Katz binomial", bound <= x**(n-1), True)
+        equal("Katz uniform constant", 2*F(11, 4)*(m+n) <= x*(n-1), True)
+        weighted = sum(F(2**(n-1)*comb(k+n-1, n-1), k) for k in range(1, m+1))
+        equal("Pascal sum", weighted <= F(2*bound, n-1), True)
+        q = x**(2*n)
+        a0 = F(x**n, n*(q-1))
+        equal("Katz transfer", a0*weighted/n <= F(3, n*n*(n-1)*x), True)
+        mutate("lost field square root", x**n*a0*weighted/n <= F(3, n*n*(n-1)*x), True)
+
+
+def hyperelliptic():
+    for q, g in product((3, 5, 7, 9, 11, 27, 49), range(4, 65)):
+        den = 1-F(1, q)
+        # Bound odd half powers from above by 3/5 times the even part.
+        total = 0
+        for k in range(1, g+1):
+            exponent = k-2-2*((2*g+1-k)//2)
+            equal("sieve parity", exponent, 2*(k-g-1)-k % 2)
+            half = F(3, 5) if k % 2 else 1
+            eta = F(k, 2*q**(k//2))*half/den + F(1, q**(g+1-k))*half/den**2
+            total += eta/k
+        equal("nonuniform sum", total < 3, True)
+        if g >= 8:
+            ell = g//4
+            equal("genus cutoff", 2 <= ell and 4*ell <= g <= 8*ell, True)
+            equal("genus smoothing", g*(F(1, ell)+total/(2*g)) <= F(19, 2), True)
+        p0 = (q**(2*g)*den-q**(2*g-1))/(q**(2*g+1)*den)
+        equal("rational point bound", p0, F(q-2, q*(q-1)))
+        remainder = F(1, q**(g-1))/den**2
+        equal("degree two bound", p0 >= F(1, 2*q) and remainder <= F(1, 4*q), True)
+        equal("second trace test", (p0-remainder)/(2*g*4) >= F(1, 32*q*g), True)
+        if q == 3 and g == 4:
+            equal("sharp boundary", (p0-remainder)/(2*g*4), F(1, 32*q*g))
+            mutate("genus three extrapolation", q*remainder <= F(1, 4*q), True)
+            mutate("wrong frequency Lipschitz constant", F(1, 32*q*g),
+                   (p0-remainder)/(2*g*2))
+
+
+def edge_orders():
+    for alpha in (F(1, 4), F(1, 2), F(1), F(3, 2), F(2), F(3), F(7)):
+        pc = 1+1/alpha
+        last = 1+2/alpha
+        equal("critical shell exponent", 1+alpha*(1-pc), 0)
+        equal("shell cutoff", 1+alpha*(1-last), -1)
+        mutate("lost volume factor", alpha*(1-pc), 0)
+        for gamma in (F(1, 10), F(1, 2), F(1), F(3), F(10)):
+            # Exponents of r^{-1} in a, b_alpha and the displacement cost.
+            a = 1+gamma
+            b = (a+alpha)/(1+alpha)
+            equal("edge mass exponent", (b-1)*alpha+b, a)
+            equal("critical log prefactor", b+a/pc-a, 1/pc)
+            for p in (F(1), pc, last, last+1, last+100):
+                shell = 1+alpha*(1-p)
+                equal("shell rescaling", p*a+(b-1)*alpha*(1-p)+b, p*b+a)
+                if p >= last:
+                    equal("high order summability", shell+p/(2*last) <= -F(1, 2), True)
+                    if p == last and alpha > 1:
+                        mutate("excess logarithm exponent", shell+p*alpha/(2*last), -F(1, 2))
+            if alpha == 2:
+                star = 3*a/(2*gamma)
+                equal("growing rank equality", b+a/star, a)
+                equal("bulk side", b+2*a/(star+pc) > a, True)
+                equal("edge side", b+a/(star+1) < a, True)
+                mutate("missing edge probability", b, a)
+                mutate("constant transition", b+a/pc, a)
 
 
 def arithmetic():
@@ -485,8 +723,9 @@ def constants():
 
 
 if __name__ == "__main__":
-    for test in (geometry, dimensions, haar, witnesses, transport, samples, characters,
-                 small_fields, arithmetic, constants):
+    for test in (geometry, unitary_mgf, dimensions, hooks, haar, witnesses, transport,
+                 samples, rule_bounds, localized_tests, characters, small_fields, arithmetic, constants,
+                 kloosterman, hyperelliptic, edge_orders):
         test()
     for section, count in sorted(counts.items()):
         print(f"{section}: {count}")
