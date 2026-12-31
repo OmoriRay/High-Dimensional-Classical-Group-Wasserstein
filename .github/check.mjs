@@ -97,7 +97,7 @@ assert.ok(read('LICENSE').startsWith('MIT License\n\nCopyright (c) 2026 ' + auth
 const readme = read('README.md');
 assert.ok(cff.includes('Preprint, version ' + version + '.'));
 assert.ok(readme.includes('Preprint v' + version + ', December 31, 2026.'));
-assert.ok(readme.includes('Pending independent review.'));
+assert.ok(readme.includes('An independent cross-account AI review of the v2.1.0 changes found no\nunresolved major issues. This AI review does not constitute peer review.'));
 assert.ok(read('scripts/verify_certificates.py').includes('v' + version + ' (' + date + ')'));
 assert.ok(readme.startsWith('# ' + title));
 assert.ok(readme.includes(pages + ' pages each'));

@@ -1,7 +1,8 @@
 # Trace information and Wasserstein transport in growing rank
 
 Paper 20 by omoriray. Preprint v2.1.0, December 31, 2026.
-Pending independent review.
+An independent cross-account AI review of the v2.1.0 changes found no
+unresolved major issues. This AI review does not constitute peer review.
 
 [Manuscript](paper/main.pdf) | [Submission edition](paper/tlms-submission.pdf)
 
