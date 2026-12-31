@@ -34,7 +34,7 @@
 \newcommand{\Lip}{\operatorname{Lip}}
 \title[Trace information and transport]{Trace information and Wasserstein transport in growing rank}
 \author{omoriray}
-\date{December 30, 2026 (v2.0.0)}
+\date{December 31, 2026 (v2.1.0)}
 \subjclass[2020]{Primary 60B15; Secondary 41A55, 49Q22, 60B20}
 \keywords{Classical groups, trace moments, Wasserstein distance, equal weights}
 \begin{document}
@@ -48,8 +48,11 @@ classical groups with quadratic zeros the order at which this cost
 dominates in growing rank also depends on the decay of the error.
 On the group itself, even exact character data allow worst-case
 normalized distance tending to $\sqrt2$ for $p=o(\dim G)$.
-We compare equal-weight trace and character quadrature and compute
-a mean square for Haar powers. For the odd-degree hyperelliptic
+For fixed $G=\U(n)$ or $\SU(n)$ of rank $k$, exact character
+rules of degree $M$ require order $M^{\dim G}$ nodes with equal
+weights and order $M^k$ with arbitrary positive weights. At error
+comparable to $M^{-k/2}$ both counts have order $M^k$.
+We compute a mean square for Haar powers. For the odd-degree hyperelliptic
 ensemble over a fixed odd field we prove the optimal rate $1/g$
 in every transport order. For odd-dimensional Kloosterman classes
 we obtain a power saving uniform in a range of growing dimensions.
@@ -160,7 +163,8 @@ transport inequalities such as those of Otto and Villani \cite{OV}
 cannot recover unobserved conjugation variables.
 
 For fixed size, polynomial designs on compact algebraic manifolds
-\cite{EMO} already give the upper exponent in Theorem~\ref{E}.
+\cite{EMO} already give the exact equal-weight upper exponent
+in Theorem~\ref{E}.
 Indeed the induced volume is invariant and tensor characters are
 polynomials in real matrix coordinates. We give explicit constants
 and prove necessity using only class functions. In rank one the
@@ -1093,13 +1097,15 @@ the first identity of Proposition~\ref{D} likewise gives simultaneous
 trace bounds $\sqrt{M\min(mk,n)/\epsilon}$ for $1\le k\le M$.
 These are second-moment estimates, without a Gaussian approximation.
 
-\section{Equal weights for characters}\label{rules}
+\section{Positive and equal weights for characters}\label{rules}
 
 Use $\U(n)$ or $\SU(n)$ with $n\ge2$. Define degree at most
 $M$ to mean occurring in a tensor product of at most $M$ copies
 in total of the defining module and its dual, including all
 smaller degrees. Let $N_\chi$ be the minimum equal sample size
-for absolute error $\eta$ on these irreducible characters.
+for absolute error $\eta$ on each of these unnormalized irreducible
+characters, allowing repetitions. Let $N_+$ be the corresponding
+minimum when arbitrary positive weights summing to one are allowed.
 Write
 \[
  k=n\ \text{or}\ n-1,\quad A=n(n-1),\quad D=k+A,\qquad
@@ -1112,11 +1118,19 @@ where $k$ is the torus dimension. Put
 \]
 
 \begin{theorem}[Character rules]\label{E}
-Fix $n\ge2$ and let $M\to\infty$. On $\U(n)$ and $\SU(n)$
-there is a constant $c'_n>0$ such that
+Fix $n\ge2$ and let $M\to\infty$. For either group and fixed
+$0<a\le b<\infty$,
+\begin{align*}
+ N_+&\asymp_{n,b} M^k &&(0\le\eta\le b M^{-k/2}),\\
+ N_\chi&\asymp_{n,a,b} M^k &&(a M^{-k/2}\le\eta\le b M^{-k/2}).
+\end{align*}
+For some $c'_n,c''_n>0$ the equal-weight bounds at small errors are
 \[
  N_\chi\asymp_n M^D\qquad
- (0\le\eta\le c'_n M^{-(D+k)/2}).
+ \begin{cases}
+ 0\le\eta\le c'_n M^{-(D+k)/2} &\text{on either group},\\
+ 0\le\eta\le c''_n M^{-(D+k-1)/2} &\text{on }\U(n).
+ \end{cases}
 \]
 On $\U(n)$ one additionally has $Q^{N_\chi}>\lfloor M/n\rfloor$
 if $Q\ge2$ is integral and $\eta<1-2\pi^2/Q^2$.
@@ -1132,9 +1146,13 @@ follows. The character column is for fixed size throughout.
  \SU(2)&\asymp M^3&\asymp M^3
 \end{array}
 \]
-The new tolerance scale exceeds $M^{-D}$ by the factor
-$M^{(D-k)/2}=M^{n(n-1)/2}$, a polynomial gain for fixed $n$.
-No uniformity in $n$ is asserted for its prefactor.
+At $\eta\asymp M^{-k/2}$ the trace count has order $M$ for
+fixed $n$. The lower bound follows from Theorem~\ref{C}, as does
+the upper bound except on $\SU(2)$, where character error
+$\eta/2$ suffices by the two-term trace identity. Conversely the
+sum expressing $\chi_j$ in power traces can accumulate errors.
+The orders above concern node counts in the stated ranges. We
+do not identify the endpoints of the small-error regimes as optimal.
 
 \subsection{Algebra of the tests}
 Write $\delta=(n-1,\ldots,0)$ and $A_b=\det(z_i^{b_j})$.
@@ -1167,12 +1185,54 @@ lies in their span including the constant. Indeed each monomial
 is a tensor matrix coefficient, and conjugation averaging on each
 irreducible block leaves a scalar by Schur's lemma.
 
+For $a\in\Z^n$ write $O(a)$ for its distinct permutations and
+$P_a$ for the mean of $z^b$ over $b\in O(a)$. Expanding the
+determinants and permuting the orbit in each term gives
+\begin{equation}\label{orbitmean}
+ A_\delta P_a=\frac1{|O(a)|}\sum_{b\in O(a)}A_{\delta+b}.
+\end{equation}
+Colliding exponents give zero. Otherwise sort $\delta+b$ in
+decreasing order as $d$, retaining the permutation sign.
+Then $\lambda=d-\delta$ is dominant and
+$\sum|\lambda_i|\le\sum|a_i|$, since sorting minimizes the sum of
+absolute differences against a sorted list. Indeed for $x\ge y$
+the function $t\mapsto |t-x|-|t-y|$ is nonincreasing, so each
+inverted pair can be uncrossed without increasing the cost. Dividing and
+extending by continuity expresses $P_a$ in characters of at most
+this degree with coefficient absolute sum at most one, also after
+restriction and collection of like terms.
+
+\subsection{A lower bound for every positive rule}
+Symmetrize the eigenvalue lists of an admissible $N$-node rule
+over all permutations, obtaining a probability $\sigma$ on the
+free torus with at most $n!N$ atoms. Write $W=|\Delta|^2/n!$.
+For $q=1+\lfloor M/k\rfloor$ and $t\in\Z^k$ with
+$\norm t_\infty<q$, take $a=t$ in the unitary case and $a=(t,0)$
+in the special case, where $u_n=-\sum_{i<n}u_i$ modulo one.
+Thus $z^a=e(t\cdot u_{\rm free})$ and $\sum|a_i|\le M$.
+The permutations preserve flat torus measure since they are
+automorphisms even on the determinant-one torus.
+Both symmetrized integration and integration against $W$ replace
+this monomial by $P_a$. By \eqref{orbitmean},
+$|\widehat\sigma(t)-\widehat W(t)|\le\eta$.
+
+Use $B(u)=\prod_{i=1}^k qK_q(u_i)$, with Fourier coefficients
+in $[0,1]$ supported in this box and summing to $q^k$.
+Positivity and Cauchy--Schwarz on the diagonal give
+\[
+ \frac{q^k}{n!N}\le\iint B(u-v)\dd\sigma(u)\dd\sigma(v)
+ =\sum_t\widehat B(t)|\widehat\sigma(t)|^2
+ \le 2\norm W_2^2+2q^k\eta^2 .
+\]
+Consequently $N_\chi\ge N_+\gtrsim_n (M^{-k}+\eta^2)^{-1}$.
+
 \subsection{A lower bound from a localized test}
 
-Set $f=\prod_{j=1}^n K_l(u_j)^n$. Since
-$\prod_j K_l(u_j)=l^{-2n}|\det(\sum_{i=0}^{l-1}U^i)|^2$,
-$f$ and $f^2$ are central polynomials of degree at most
-$2n^2(l-1)\le M$, with $0\le f\le1$. We claim
+Set $f=\prod_{j=1}^n K_l(u_j)^n$, so $0\le f\le1$.
+For $s=1,2$ each monomial of $f^s$ has coordinate exponents
+bounded in modulus by $sn(l-1)$. Grouping by symmetry and using
+\eqref{orbitmean} gives character degree at most
+$sn^2(l-1)\le sM/2$. We claim
 \[
  \int f\dd H\le C_n l^{-D},\qquad \int f^2\dd H\ge c_n l^{-D}.
 \]
@@ -1208,6 +1268,56 @@ in the stated range. Now $l\ge M/(2n^2)$ gives the claimed lower bound.
 The determinant assertion follows from the cube argument since
 $\det^j$ occurs in degree $nj$.
 
+\subsection{A scalar average on the unitary group}
+On $\U(n)$ put
+\[
+ F(U)=l\int_\T f(e(t)U)\dd t,\qquad Q=1+\lfloor M/(2n)\rfloor .
+\]
+Then $0\le F\le1$, by keeping just one factor $K_l$ in the
+integrand, and
+\[
+ H(F)=lH(f)\asymp_n M^{1-D},\qquad
+ H(F^2)=lH(Ff)\asymp_n M^{1-D}.
+\]
+Indeed $F$ is scalar invariant, giving the second identity by
+Haar invariance. On the lower-bound box above, $f\gtrsim_n1$ and
+the same holds after scalar shifts $|t|\le1/(8l)$, since all
+angles stay within $1/(2l)$ of zero. Thus $F\gtrsim_n1$ on a set
+of Haar mass $\gtrsim_n l^{-D}$. The upper bounds follow from
+$F^2\le F$ and the estimate for $H(f)$.
+
+Scalar averaging retains only weights of sum zero, as $S_\lambda$
+transforms by $e(t\sum_i\lambda_i)$. Hence $F^2$ and each
+$F\det^h$ for $|h|<Q$ have character degree at most $M$.
+Indeed $F^2$ belongs to the tensor span by multiplying two
+expansions of degree at most $M/2$. The twist of $F$ translates
+weights by $h\one$ and costs at most
+$n|h|\le M/2$. Their respective weight sums are $0$ and $nh$.
+Each such slice contains at most $(2M+1)^{k-1}$ tests, since the
+last entry is determined. By Parseval, Cauchy--Schwarz and
+$F^4\le F^2$, for each of these functions $P$,
+\[
+ |(\xi-H)(P)|\lesssim_n
+ \eta M^{(k-1)/2} M^{(1-D)/2}=\eta M^{-A/2}.
+\]
+At $\eta\le c''_n M^{-(D+k-1)/2}$ this is
+$O_n(c''_n M^{1/2-D})$, so for $c''_n$ sufficiently small
+$\xi(F^2)\gtrsim_n M^{1-D}$.
+
+Write $\det U_i=e(x_i)$ at the equal-weight nodes. With
+$w_h=(1-|h|/Q)_+$, positivity of $QK_Q$ gives
+\begin{align*}
+ \frac QN\xi(F^2)
+ &\le\frac1{N^2}\sum_{i,j} F(U_i)F(U_j)QK_Q(x_i-x_j)\\
+ &=\sum_{|h|<Q}w_h|\xi(F\det^h)|^2
+ \lesssim_n M^{-2(D-1)}+M^{1-A}\eta^2 .
+\end{align*}
+Only $h=0$ has nonzero Haar mean, and $\sum_h w_h=Q$.
+The second term is
+$O_n(M^{2-2D})$ in this range, whence $N\gtrsim_n M^D$.
+On $\SU(n)$ the determinant is trivial and this separation
+of the means fails.
+
 \subsection{Continuous rounding on a torus grid}
 
 We prove the upper bound including the dimension factor.
@@ -1223,6 +1333,8 @@ satisfies
 Its free frequencies have coordinate magnitudes at most $2(n-1)$.
 Grid averages equal integrals for any polynomial with coordinate
 frequencies strictly below $L$ in modulus, by geometric summation.
+In particular $W(v)/L^k$ gives an exact positive rule on $L^k$
+nodes since $M+2(n-1)<L$. This proves the upper bound for $N_+$.
 
 Order the $L^k$ grid vertices $v_i$ in a path with successive
 vertices one mesh step apart. Such a path is obtained by traversing
@@ -1274,7 +1386,88 @@ $\widehat{\beta_g}=\widehat W+\widehat g$ by grid exactness,
 since $L> M+\max(2M,2n-2)$. Reproduction by $V$ cancels the
 correction, giving $\widehat{\xi_g}=\widehat W$ there.
 Turning the grid-path nodes into diagonal matrices integrates
-every tested character, proving Theorem~\ref{E}.
+every tested character, giving the exact equal-weight upper bound.
+
+\subsection{Paired halving}
+We give the discrepancy estimate used to reduce the node count.
+For any real $m$ by $s$ matrix $R$ with entries in $[-1,1]$,
+there are signs $\epsilon\in\{-1,1\}^s$ such that
+\begin{equation}\label{rectangular}
+ \norm{R\epsilon}_\infty\lesssim\sqrt{s\log(2+m/s)} .
+\end{equation}
+Indeed start at zero in the cube. With $d$ coordinates still
+strictly between the endpoints, restrict to these coordinates
+and normalize each nonzero restricted row to unit length. Use
+the partial coloring theorem \cite[Theorem 1]{LRR} from the
+current fractional point, with common parameter
+$\lambda=4\sqrt{\log(32(1+m/d))}$. Its hypothesis holds since
+$m\exp(-\lambda^2/16)\le d/32$. It fixes at least half the
+remaining coordinates at endpoints with change $O(\lambda)$
+against each normalized row, hence $O(\lambda\sqrt d)$ against
+each original row. If all rows vanish choose arbitrary endpoints.
+At step $i\ge0$ we have $d\le2^{-i}s$. Since
+$x\log(2+m/x)$ increases for $x>0$, the step costs at most
+a constant times $\sqrt{2^{-i}s(\log(2+m/s)+i)}$.
+Summation proves \eqref{rectangular}, including $m<s$.
+
+For a probability and $m$ real tests bounded in modulus by $B$,
+one can therefore choose $s\ge1$ points with simultaneous errors
+in their \emph{sums} relative to $s$ times the means bounded by
+\begin{equation}\label{halving}
+ C B\sqrt{s\log(2+m/s)} .
+\end{equation}
+Start with $2^v s$ points whose averages are within $B/\sqrt s$
+of all the means, possible for large $v$ by independent sampling
+and the law of large numbers (the case $B=0$ is immediate).
+To go from $2d$ points to $d$, pair arbitrarily and use the
+matrix of within-pair test differences divided by $2B$.
+Retaining one point per pair according to the signs changes each
+average by at most $CB\sqrt{\log(2+m/d)/d}$. Sum over
+$d=2^i s$, $0\le i<v$, and multiply by $s$.
+
+\subsection{Equal weights by sampling in shells}
+Let $r=\binom n2$, $T=|\Delta|/n!\le1$, and use shells
+$E_j=\{2^{-j-1}<T\le2^{-j}\}$, $j\ge0$. Their Haar masses
+$p_j$ sum to one. On either torus,
+\begin{equation}\label{shellmass}
+ p_j\lesssim_n 2^{-(2+1/r)j},\qquad
+ \sup_{E_j}|S_\lambda|\le2^{j+1}.
+\end{equation}
+Indeed at least one chord has length at most
+$(n!2^{-j})^{1/r}$ by the product formula. Each difference of
+angles is uniform under flat torus measure, being a nonzero
+integral linear form in the free angles (including $2u_1$ for
+$\SU(2)$). The union bound and $|1-e(x)|\ge4\|x\|_\T$
+give flat measure $O_n(2^{-j/r})$. Multiply by
+$W=n!T^2$ for Haar measure. The numerator alternant has modulus
+at most $n!$, proving the envelope.
+
+Take any integer $N\ge M^k$. On each shell with
+$s_j=\lfloor Np_j\rfloor>0$ use \eqref{halving} for conditional
+Haar measure and the real and imaginary parts of all tests, so
+$m\le2J\lesssim_n N$. Since $Np_j/2\le s_j\le Np_j$ there,
+the total error in sums relative to the allocated conditional
+means is at most
+\[
+ C_n^*\sqrt N\sum_{j:p_j>0}2^j\sqrt{p_j\log(2+1/p_j)}
+ \lesssim_n\sqrt N .
+\]
+To see convergence, use that $x\log(2+1/x)$ is increasing.
+By \eqref{shellmass} each summand is then
+$O_n(\sqrt{1+j}\,2^{-j/(2r)})$.
+Fill the deficit $N-\sum s_j$ by repetitions at a fixed point
+of a positive-mass shell depending only on $n$. Including this
+cost, the rounding error even on omitted shells is bounded by
+\[
+ C(n)\sum_{j\ge0}2^j\min(1,Np_j)
+ \le C(n)\sqrt N\sum_{j\ge0}2^j\sqrt{p_j}\lesssim_n\sqrt N .
+\]
+Thus all average errors are at most $C(n)/\sqrt N$ with a
+constant independent of $N/M^k$. Taking
+$N=\lceil\max(1,(C(n)/a)^2)M^k\rceil$ works for every fixed
+$a>0$ and $\eta\ge aM^{-k/2}$. Combining this with the lower
+bound for positive rules when $\eta\le bM^{-k/2}$ completes
+the proof of Theorem~\ref{E}.
 
 \subsection{Further bounds at positive tolerance}
 There are at most $(2M+1)^k$ distinct tested characters by
@@ -1497,6 +1690,9 @@ for Jacobi weight functions}, J. Comput. Appl. Math.
 \bibitem{La} R. S. Laugesen, \emph{Linear Analysis and Partial
 Differential Equations}, lecture notes, University of Illinois
 at Urbana--Champaign, 2020.
+\bibitem{LRR} A. Levy, H. Ramadas and T. Rothvoss,
+\emph{Deterministic discrepancy minimization via the multiplicative
+weight update method}, arXiv:1611.08752v3.
 \bibitem{MM} E. S. Meckes and M. W. Meckes, \emph{Spectral measures
 of powers of random matrices}, Electron. Commun. Probab.
 \textbf{18} (2013), no. 78, 1--13.

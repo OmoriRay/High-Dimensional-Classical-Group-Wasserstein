@@ -1,4 +1,4 @@
-"""v2.0.0 (2026-12-30). Finite exact cross-checks. No floating point, PDF parser or TeX input."""
+"""v2.1.0 (2026-12-31). Finite exact cross-checks. No floating point, PDF parser or TeX input."""
 from collections import Counter
 from fractions import Fraction as F
 from functools import lru_cache
@@ -512,6 +512,239 @@ def characters():
             mutate("unshifted grid", len(set(shifts)), len(set([0]*n)))
 
 
+def alternant(row):
+    result = Counter()
+    for p in permutations(range(len(row))):
+        sign = (-1)**sum(i > j for i, j in combinations(p, 2))
+        result[tuple(row[i] for i in p)] += sign
+    return result
+
+
+def laurent_product(left, right):
+    result = Counter()
+    for a, x in left.items():
+        for b, y in right.items():
+            result[tuple(i+j for i, j in zip(a, b))] += x*y
+    return result
+
+
+def fourth_norm(terms):
+    # Squared modulus of a sum of weighted fourth roots of unity.
+    parts = Counter()
+    for phase, weight in terms:
+        parts[phase % 4] += weight
+    return (parts[0]-parts[2])**2 + (parts[1]-parts[3])**2
+
+
+def fejer_energy(nodes, q):
+    # Nodes map quarter-turn vectors to masses, possibly reweighted by F.
+    k = len(next(iter(nodes)))
+    kernel = [F(fourth_norm((i*x, 1) for i in range(q)), q) for x in range(4)]
+    spatial = sum(u*v*prod(kernel[(i-j) % 4] for i, j in zip(a, b))
+                  for a, u in nodes.items() for b, v in nodes.items())
+    spectral = 0
+    for t in product(range(1-q, q), repeat=k):
+        moment = fourth_norm((sum(i*j for i, j in zip(t, a)), u)
+                             for a, u in nodes.items())
+        spectral += moment*prod(F(q-abs(i), q) for i in t)
+    equal("Fejer energy", spatial, spectral)
+    equal("Fejer diagonal", spatial >= q**k*sum(u*u for u in nodes.values()), True)
+    mutate("unit peak kernel", spatial, spectral/q**k)
+    return spatial
+
+
+def positive_rules():
+    for n in (2, 3):
+        delta = tuple(reversed(range(n)))
+        for k in (n-1, n):
+            m = 2*k
+            q = 1+m//k
+            grid = 8*(m+n)
+            weyl = Counter()
+            for a, c in density("U", n).items():
+                free = a if k == n else tuple(x-a[-1] for x in a[:-1])
+                weyl[free] += F(c, factorial(n))
+            equal("positive grid mass", weyl[(0,)*k], 1)
+            for t in product(range(1-q, q), repeat=k):
+                lift = t+(0,)*(n-k)
+                orbit = set(permutations(lift))
+                left = laurent_product(alternant(delta), Counter(orbit))
+                right = Counter()
+                for b in orbit:
+                    right.update(alternant(tuple(x+y for x, y in zip(delta, b))))
+                equal("shifted alternants", left, right)
+                equal("orbit lift degree", sum(map(abs, lift)) <= m, True)
+                if len(orbit) > 1:
+                    mutate("orbit sum without mean", left,
+                           Counter({a: c*len(orbit) for a, c in right.items()}))
+                aliases = [a for a in weyl if all((x-y) % grid == 0 for x, y in zip(a, t))]
+                equal("positive grid aliases", aliases, [t] if t in weyl else [])
+            nodes = Counter()
+            for j in (1, 2):
+                angles = tuple(j*i for i in range(1, k+1))
+                if k < n:
+                    angles += (-sum(angles),)
+                    equal("special determinant", sum(angles) % 4, 0)
+                for b in permutations(angles):
+                    nodes[tuple(x % 4 for x in b[:k])] += F(j, 3*factorial(n))
+            energy = fejer_energy(nodes, q)
+            equal("symmetrized lower", energy >= F(q**k, 2*factorial(n)), True)
+            equal("symmetrized mass", sum(nodes.values()), 1)
+            # Subtract the Haar coefficient on the real axis before squaring.
+            eta_sq = 0
+            for t in product(range(1-q, q), repeat=k):
+                terms = [(sum(i*j for i, j in zip(t, a)), u) for a, u in nodes.items()]
+                eta_sq = max(eta_sq, fourth_norm(terms+[(0, -weyl[t])]))
+            equal("Fourier energy upper", energy <= 2*sum(c*c for c in weyl.values())
+                  + 2*q**k*eta_sq, True)
+            if k < n:
+                mutate("dependent angle dropped", max(max(map(abs, a)) for a in weyl), n-1)
+
+
+def scalar_slices():
+    for n in (2, 3):
+        m = 2*n*n
+        q = 1+m//(2*n)
+        delta = tuple(reversed(range(n)))
+        weyl = density("U", n)
+
+        def haar_mean(poly):
+            return sum(c*weyl[tuple(-i for i in a)] for a, c in poly.items())/factorial(n)
+
+        # l=2. Project on total frequency zero before squaring.
+        f = {a: F(prod(comb(2*n, n+i) for i in a), 4**(n*n))
+             for a in product(range(-n, n+1), repeat=n)}
+        avg = {a: 2*c for a, c in f.items() if sum(a) == 0}
+        square = laurent_product(avg, avg)
+        mean = haar_mean(avg)
+        second = haar_mean(square)
+        equal("scalar first moment", mean, 2*haar_mean(f))
+        equal("scalar second moment", second, 2*haar_mean(laurent_product(avg, f)))
+        equal("scalar envelope", 0 < second <= mean <= sum(avg.values()) <= 1, True)
+        mutate("unscaled average", second, second/4)
+        mutate("square before averaging", second, 2*haar_mean(laurent_product(f, f)))
+        def slice_coefficients(poly, weight):
+            terms = laurent_product(poly, alternant(delta))
+            coeff = {tuple(i-j for i, j in zip(a, delta)): c for a, c in terms.items()
+                     if c and all(i > j for i, j in zip(a, a[1:]))}
+            equal("central slice", {sum(a) for a in coeff}, {weight})
+            equal("slice cardinality", len(coeff) <= (2*m+1)**(n-1), True)
+            return coeff
+
+        squared_coeff = slice_coefficients(square, 0)
+        fourth = haar_mean(laurent_product(square, square))
+        equal("scalar square degree", max(sum(map(abs, a)) for a in squared_coeff) <= m, True)
+        equal("scalar square Parseval", sum(c*c for c in squared_coeff.values()), fourth)
+        equal("scalar fourth moment", fourth <= second, True)
+        mutate("square norm unchanged", fourth, second)
+        for h in range(1-q, q):
+            twist = {tuple(i+h for i in a): c for a, c in avg.items()}
+            equal("twisted Haar", haar_mean(twist), mean if h == 0 else 0)
+            coeff = slice_coefficients(twist, n*h)
+            equal("twisted Parseval", sum(c*c for c in coeff.values()), second)
+            equal("twist degree", max(sum(map(abs, a)) for a in coeff)
+                  <= n*n+n*abs(h) <= m, True)
+            if h:
+                mutate("zero twist sum", {sum(a) for a in coeff}, {0})
+        mutate("one twist too many", n*n+n*q <= m, True)
+        samples = [(0,)*n, (1,)+(0,)*(n-1), (2,)+(0,)*(n-1)]
+        masses = Counter()
+        values = []
+        for point in samples:
+            value = sum(c*(1, 0, -1, 0)[sum(x*y for x, y in zip(point, a)) % 4]
+                        for a, c in avg.items())
+            values.append(value)
+            masses[(sum(point) % 4,)] += value/len(samples)
+        equal("weighted determinant diagonal", fejer_energy(masses, q)
+              >= F(q, len(samples)**2)*sum(x*x for x in values), True)
+
+    for k in range(2, 11):
+        d = k*k
+        a = d-k
+        power = F(d+k-1, 2)
+        equal("slice error exponent", -power-F(a, 2), F(1, 2)-d)
+        equal("twist energy exponent", 1-a-2*power, 2-2*d)
+        equal("equal node exponent", 1+(1-d)-(2-2*d), d)
+        mutate("full box in slice", 1-a+1-2*power, 2-2*d)
+        mutate("lost Fejer peak", (1-d)-(2-2*d), d)
+
+
+def shell_rounding():
+    for n in range(2, 7):
+        r = comb(n, 2)
+        # At shell j=r*i the closest-pair estimate has dyadic exponent i.
+        decay = F(1, 2**(2*r+1))
+        growth = 2**r
+        equal("shell squared envelope ratio", growth**2*decay, F(1, 2))
+        mutate("flat volume omitted", growth**2*F(1, 2**(2*r)), F(1, 2))
+        for k in (n-1, n):
+            for x, y in combinations(range(n), 2):
+                root = shift(shift((0,)*n, x, 1), y, -1)
+                free = root if k == n else tuple(a-root[-1] for a in root[:-1])
+                equal("nonzero chord frequency", any(free), True)
+                if n == 2 and k == 1:
+                    mutate("special doubled angle", free, (1,))
+        # Infinite model with p_(r*i)=(1-decay)*decay^i and test value 2^(r*i).
+        for size in (1, 2, 13, 257, 4097):
+            allocated = total = i = 0
+            rounding = 0
+            while (target := size*(1-decay)*decay**i) >= 1:
+                count = int(target)
+                equal("shell floor", target/2 <= count <= target, True)
+                allocated += count
+                total += count*growth**i
+                rounding += (target-count)*growth**i
+                i += 1
+            tail = size*(1-decay)*(growth*decay)**i/(1-growth*decay)
+            exact = size*(1-decay)/(1-growth*decay)
+            equal("shell omitted tail", total+rounding+tail, exact)
+            deficit = size-allocated
+            equal("bounded shell fill", deficit,
+                  sum(size*(1-decay)*decay**j % 1 for j in range(i))+size*decay**i)
+            equal("filled shell bound", abs(total+deficit-exact) <= rounding+tail+deficit, True)
+            mutate("tail dropped", total+rounding, exact)
+            mutate("deficit dropped", allocated, size)
+
+
+def paired_halving():
+    # Real bounded test vectors, both wide and tall difference matrices.
+    for m in (1, 3, 11):
+        for s in (1, 2):
+            points = [tuple(F((i*i+3*i*j+7*j) % 17-8, 8) for j in range(1, m+1))
+                      for i in range(8*s)]
+            start = points
+            changes = [0]*m
+            while len(points) > s:
+                d = len(points)//2
+                equal("partial coloring budget", F(m*d, 32*(m+d)) <= F(d, 32), True)
+                if m > d:
+                    mutate("partial coloring parameter", F(m*d, 16*(m+d)) <= F(d, 32), True)
+                rows = [[(a-b)/2 for a, b in zip(row[::2], row[1::2])]
+                        for row in zip(*points)]
+
+                def discrepancy(signs):
+                    return [sum(x*y for x, y in zip(row, signs)) for row in rows]
+
+                signs = min(product((-1, 1), repeat=d),
+                            key=lambda u: max(map(abs, discrepancy(u))))
+                chosen = [points[2*i+(sign < 0)] for i, sign in enumerate(signs)]
+                delta = discrepancy(signs)
+                # Integer ceiling of log_2(2+m/d), for these finite examples.
+                bits = ((2*d+m-1)//d).bit_length()
+                equal("rectangular signs", max(map(abs, delta))**2 <= d*bits, True)
+                for j, row in enumerate(zip(*points)):
+                    change = sum(p[j] for p in chosen)/d-sum(row)/(2*d)
+                    equal("pair mean change", change, delta[j]/d)
+                    changes[j] += change
+                    if change:
+                        mutate("unscaled pair difference", change, 2*delta[j]/d)
+                points = chosen
+            equal("paired sample size", len(points), s)
+            for j in range(m):
+                equal("halving telescope", sum(p[j] for p in points),
+                      s*(changes[j]+sum(p[j] for p in start)/len(start)))
+
+
 def small_fields():
     # In F_9 = F_3[i], i^2 = -1. The quadratic character is the norm
     # followed by the quadratic character of F_3. A repeated factor of a
@@ -724,7 +957,8 @@ def constants():
 
 if __name__ == "__main__":
     for test in (geometry, unitary_mgf, dimensions, hooks, haar, witnesses, transport,
-                 samples, rule_bounds, localized_tests, characters, small_fields, arithmetic, constants,
+                 samples, rule_bounds, localized_tests, characters, positive_rules, scalar_slices,
+                 shell_rounding, paired_halving, small_fields, arithmetic, constants,
                  kloosterman, hyperelliptic, edge_orders):
         test()
     for section, count in sorted(counts.items()):

@@ -8,9 +8,9 @@ process.chdir(fileURLToPath(new URL('../', import.meta.url)));
 const read = path => readFileSync(path, 'utf8').replace(/\r\n/g, '\n');
 const title = 'Trace information and Wasserstein transport in growing rank';
 const author = 'omoriray';
-const pages = 20;
-const version = '2.0.0';
-const date = '2026-12-30';
+const pages = 23;
+const version = '2.1.0';
+const date = '2026-12-31';
 const editions = ['main', 'tlms-submission'];
 const diagnostics = /(?:warning|error)(?:\s*\([^)]*\))?:|(?:LaTeX|Class \S+|Package \S+) Warning|Overfull|Underfull|Missing character:|undefined (?:citations|references)|duplicate destination|^!/im;
 
@@ -33,7 +33,7 @@ assert.deepEqual(keys(/\\author\{([^}]+)\}/g), [author]);
 assert.ok(main.includes('pdfauthor={' + author + '}'));
 assert.ok(main.includes('pdftitle={' + title + '}'));
 assert.ok(main.includes(']{' + title + '}\n\\author'));
-assert.ok(main.includes('\\date{December 30, 2026 (v' + version + ')}'));
+assert.ok(main.includes('\\date{December 31, 2026 (v' + version + ')}'));
 assert.ok(main.includes('hypertexnames=false'));
 assert.ok(main.includes('Methodology and AI Assistance Disclosure'));
 assert.doesNotMatch(main, /verify[_\\]+certificates|scripts\/|\.github\/|\.mjs\b|\.py\b/);
@@ -43,7 +43,7 @@ for (const list of [labels, bib]) assert.equal(list.length, new Set(list).size);
 for (const key of keys(/\\(?:eqref|ref)\{([^}]+)\}/g)) assert.ok(labels.includes(key), key);
 const cited = keys(/\\cite(?:\[[^\]]*\])?\{([^}]+)\}/g);
 assert.deepEqual(new Set(cited), new Set(bib));
-for (const key of ['DS', 'Jo', 'MM', 'OV', 'BC', 'KS', 'Ka', 'Bo', 'Gr', 'EMO', 'GP', 'Ku', 'Ru', 'Bu', 'FH', 'La', 'Mi']) {
+for (const key of ['DS', 'Jo', 'MM', 'OV', 'BC', 'KS', 'Ka', 'Bo', 'Gr', 'EMO', 'GP', 'Ku', 'Ru', 'Bu', 'FH', 'La', 'Mi', 'LRR']) {
   assert.ok(bib.includes(key), key);
 }
 assert.deepEqual(keys(/\\begin\{theorem\}\[[^\]]+\]\\label\{(\w+)\}/g), [...'ABCEF']);
@@ -66,6 +66,12 @@ for (const formula of [
   'N_{\\rmtr}(n,M,0)\\ge\\lceil(M+1)/n\\rceil', '\\lceil2^{15}M/n\\rceil', 'N_{\\rmtr}(2,M,0)\\asympM^3',
   '\\frac{m\\sum_{k=1}^{J}1/k+n\\sum_{k>J}1/k^2}{2\\pi^2n^2}',
   'M^{-(D+k)/2}', '\\eta\\sqrt{JC_nl^{-D}}',
+  'N_+&\\asymp_{n,b}M^k', 'N_\\chi&\\asymp_{n,a,b}M^k',
+  'aM^{-k/2}\\le\\eta\\lebM^{-k/2}', '(M^{-k}+\\eta^2)^{-1}',
+  'A_\\deltaP_a=\\frac1{|O(a)|}\\sum_{b\\inO(a)}A_{\\delta+b}',
+  'M^{-(D+k-1)/2}', 'H(F^2)=lH(Ff)', '\\fracQN\\xi(F^2)',
+  'M^{-2(D-1)}+M^{1-A}\\eta^2', '\\sqrt{s\\log(2+m/s)}',
+  'p_j\\lesssim_n2^{-(2+1/r)j}', '2^j\\sqrt{p_j\\log(2+1/p_j)}',
   '\\frac{(c_nl^{-D}-e_M)_+}{(C_nl^{-D}+e_M)^2}',
   '8\\cdot256^kn!\\,(nL/4)^AL^k',
   '-q^{-k/2}S_k(f)', 'A_0=\\sqrtq/(n(q-1))',
@@ -90,7 +96,8 @@ assert.deepEqual([...cff.matchAll(/- name: "([^"]+)"/g)].map(m => m[1]), [author
 assert.ok(read('LICENSE').startsWith('MIT License\n\nCopyright (c) 2026 ' + author));
 const readme = read('README.md');
 assert.ok(cff.includes('Preprint, version ' + version + '.'));
-assert.ok(readme.includes('Preprint v' + version + ', December 30, 2026.'));
+assert.ok(readme.includes('Preprint v' + version + ', December 31, 2026.'));
+assert.ok(readme.includes('Pending independent review.'));
 assert.ok(read('scripts/verify_certificates.py').includes('v' + version + ' (' + date + ')'));
 assert.ok(readme.startsWith('# ' + title));
 assert.ok(readme.includes(pages + ' pages each'));
@@ -115,6 +122,12 @@ const summary = checks.match(/^PASS (\d+ checks including \d+ rejected mutations
 assert.ok(summary && readme.includes(summary[1]), checks);
 const hooks = checks.match(/^hook Weyl dimension: (\d+)$/m);
 assert.ok(hooks && Number(hooks[1]) > 2000 && readme.includes(hooks[1] + ' hook'));
+for (const section of ['shifted alternants', 'positive grid aliases', 'Fejer energy',
+  'Fourier energy upper', 'central slice', 'scalar square Parseval', 'twisted Parseval',
+  'weighted determinant diagonal', 'twist energy exponent',
+  'shell omitted tail', 'nonzero chord frequency', 'rectangular signs', 'halving telescope']) {
+  assert.match(checks, new RegExp('^' + section + ': [1-9]\\d*$', 'm'));
+}
 console.log(summary[0]);
 process.env.SOURCE_DATE_EPOCH = String(Date.parse(date + 'T00:00:00Z') / 1000);
 const config = process.platform === 'win32' && resolve('paper', 'fonts-' + process.pid + '.conf');
