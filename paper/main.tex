@@ -1397,14 +1397,15 @@ there are signs $\epsilon\in\{-1,1\}^s$ such that
 \end{equation}
 Indeed start at zero in the cube. With $d$ coordinates still
 strictly between the endpoints, restrict to these coordinates
-and normalize each nonzero restricted row to unit length. Use
-the partial coloring theorem \cite[Theorem 1]{LRR} from the
-current fractional point, with common parameter
-$\lambda=4\sqrt{\log(32(1+m/d))}$. Its hypothesis holds since
-$m\exp(-\lambda^2/16)\le d/32$. It fixes at least half the
-remaining coordinates at endpoints with change $O(\lambda)$
-against each normalized row, hence $O(\lambda\sqrt d)$ against
-each original row. If all rows vanish choose arbitrary endpoints.
+and normalize each nonzero restricted row to unit length.
+Apply \cite[Theorem 1]{LRR} from the current fractional point
+to both signs of each normalized row, at most $2m$ rows in all.
+Take $\lambda=4\sqrt{\log(64(1+m/d))}$, so
+$2m\exp(-\lambda^2/16)\le d/32$. At least half the remaining
+coordinates reach endpoints. The one-sided bounds for the two
+signs give an absolute change of $O(\lambda)$ against each
+normalized row, hence $O(\lambda\sqrt d)$ against each original
+row. If all rows vanish choose arbitrary endpoints.
 At step $i\ge0$ we have $d\le2^{-i}s$. Since
 $x\log(2+m/x)$ increases for $x>0$, the step costs at most
 a constant times $\sqrt{2^{-i}s(\log(2+m/s)+i)}$.

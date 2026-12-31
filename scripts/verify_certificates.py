@@ -716,9 +716,9 @@ def paired_halving():
             changes = [0]*m
             while len(points) > s:
                 d = len(points)//2
-                equal("partial coloring budget", F(m*d, 32*(m+d)) <= F(d, 32), True)
+                equal("partial coloring budget", F(2*m*d, 64*(m+d)) <= F(d, 32), True)
                 if m > d:
-                    mutate("partial coloring parameter", F(m*d, 16*(m+d)) <= F(d, 32), True)
+                    mutate("partial coloring parameter", F(2*m*d, 32*(m+d)) <= F(d, 32), True)
                 rows = [[(a-b)/2 for a, b in zip(row[::2], row[1::2])]
                         for row in zip(*points)]
 
